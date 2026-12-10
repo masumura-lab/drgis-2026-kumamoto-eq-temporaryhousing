@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="令和8年熊本地震の建設型応急住宅団地を、熊本県・熊本市の公表資料をもとに整理。地図、団地一覧、市町村別・構造別集計を掲載。">
-  <title>令和8年熊本地震｜建設型応急住宅団地</title>
+  <title>令和8年熊本地震 建設型応急住宅団地 ダッシュボード</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
@@ -14,7 +14,6 @@
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="site-name" href="./">熊本｜応急住宅データ</a>
       <nav aria-label="ページ内">
         <a href="#map-section">地図・一覧</a>
         <a href="#summary">市町村別集計</a>
@@ -26,10 +25,12 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-inner">
         <div>
-          <p class="event">令和8年熊本地震</p>
-          <h1 id="title">建設型応急住宅団地</h1>
+          <h1 id="title">令和8年熊本地震 建設型応急住宅団地 ダッシュボード</h1>
           <p class="hero-copy">熊本県・熊本市の公表資料をもとに、団地の所在地と整備状況を地図と一覧にまとめました。</p>
-          <p id="as-of" class="as-of"></p>
+          <div class="metadata">
+            <p>作成：益邑明伸（工学院大学）</p>
+            <p id="as-of" class="as-of"></p>
+          </div>
         </div>
         <dl class="key-figures" aria-label="掲載合計">
           <div><dt>整備団地数</dt><dd id="estate-total">—</dd></div>

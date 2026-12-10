@@ -13,7 +13,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/housing-sites.geojson](data/housing-sites.geojson) | 敷地の位置。45敷地の点（JGD2011）。属性は位置に関する列に絞り、戸数・構造・進捗は `estate_ids` で団地一覧と結合して得る。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 敷地の位置。45敷地のポイント（JGD2011）。属性は位置に関する列に絞り、戸数・構造・進捗は `estate_ids` で団地一覧と結合して得る。複数市町分のある敷地は1つのポイントにまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
 | [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
 | [data/construction-phases.csv](data/construction-phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
@@ -76,10 +76,10 @@
 
 ## 座標の読み方と出典
 
-- 緯度・経度は JGD2011（EPSG:6668）の十進度です。地番一致は住所データ上の地点、施設代表点は公表資料と地図で照合した施設の目安です。町字代表点は敷地を特定できない場合の目安です。同じ敷地IDには同じ座標を使用しています。 [地理院地図の説明](https://maps.gsi.go.jp/help/howtouse.html)
-- 地番座標は、デジタル庁の[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)をもとに株式会社Geoloniaが作成した[Geolonia 住所データ v2](https://github.com/geolonia/japanese-addresses-v2)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を公表住所と突合し、小数第6位に丸めています。小字を補って地番が一意に一致した場合は明記しています。熊本市の城南（塚原）と城南（舞原）は地理院地図の地番一致地点、富合（平原）はGeoloniaとの地番一致地点を採用しています。
+- 緯度・経度は JGD2011（EPSG:6668）の十進度です。地番一致は住所データ上の地点です。街区代表点・町字代表点は敷地を特定できない場合の目安です。同じ敷地IDには同じ座標を使用しています。 [地理院地図の説明](https://maps.gsi.go.jp/help/howtouse.html)
+- 地番座標は、デジタル庁の[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)をもとに株式会社Geoloniaが作成した[Geolonia 住所データ v2](https://github.com/geolonia/japanese-addresses-v2)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を公表住所と突合し、小数第6位に丸めています。小字を補って地番が一意に一致した場合は明記しています。熊本市の城南（塚原）と城南（舞原）、八代市の鏡わかあゆは地理院地図の地番一致地点、富合（平原）はGeoloniaとの地番一致地点を採用しています。
 - 町字代表点は、[地理院地図](https://maps.gsi.go.jp/)（国土地理院）の住所検索結果、またはGeolonia 住所データ v2 の町字の代表点を加工したものです。毘舎丸・植柳上・海士江・古城町・がめさん公園内・やまびこ公園内・西宮町・南段原・乙女・新村の10団地で使用しています。 [住所・座標の確認方法](https://maps.gsi.go.jp/help/intro/kinolist/2-jusho.html)・[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)
-- 学校敷地の代表点は [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、工場敷地の代表点は [GeoNames](https://www.geonames.org/11191737/) に由来し、いずれもMapcartaを参照しています。各地点の出典は `coord_source_url` を参照してください。
+- 街区代表点は、地理院地図の住所検索で街区（「〇番」）まで一致した地点で、三楽町（D16）で使用しています。各地点の出典は `coord_source_url` を参照してください。
 
 ## 作成について
 
@@ -94,7 +94,7 @@
 
 県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了25団地・700戸）を収録しています（2026年12月4日時点）。
 
-団地の位置（45敷地の点）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
+団地の位置（45敷地のポイント）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
 
 | 項目 | 内容 |
 |---|---|
@@ -102,7 +102,7 @@
 | 対象地域 | 八代市、宇土市、宇城市、美里町、甲佐町、氷川町、熊本市 |
 | 対象時期 | 2026- |
 | 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
-| 版 | 1.0.0 |
+| 版 | 1.1.0 |
 | 作成者 | 益邑明伸（工学院大学） |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 | DOI | [10.5281/zenodo.25074421](https://doi.org/10.5281/zenodo.25074421) |
@@ -129,7 +129,7 @@
 
 熊本県の報道資料（市町村別集計と団地別の期別進捗）と、各団地の所在地を示す県の個別報道資料、熊本市の公表資料を照合して表に整理した。
 
-団地の所在地は、Geolonia 住所データ v2 の地番と突合して一致した地点（地番一致）を採用し、敷地を特定できない場合は地理院地図の町字の代表点、学校・工場の敷地は施設の代表点を用いた。
+団地の所在地は、Geolonia 住所データ v2 の地番、または地理院地図の住所検索と突合して地番まで一致した地点（地番一致）を採用し、地番まで一致しない場合は地理院地図の住所検索による街区または町字の代表点を用いた。OpenStreetMap など ODbL のデータは使っていない。
 
 県資料の市町村別の整備・完了の団地数・戸数と、期別明細から計算した値が一致することを確認している。
 
@@ -137,7 +137,7 @@
 
 ### 精度・利用上の注意
 
-座標は敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。coord_precision が「町字代表点」の10か所は敷地を特定できていないため、点が民有地などに落ちる場合がある。
+座標は敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。coord_precision が「町字代表点」の10か所は敷地を特定できていないため、ポイントが民有地などに落ちる場合がある。
 
 入居開始・予定は県・市の公表値で、日まで分からないものは「2027年1月下旬」のような表現のまま move_in_period に記録した。
 
@@ -181,7 +181,7 @@
 | `status_note` | 文字列 | 施工状況の補足 |
 | `lat` | 数値 | 緯度（JGD2011、十進度） |
 | `lon` | 数値 | 経度（JGD2011、十進度） |
-| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
+| `coord_precision` | 文字列 | 座標の精度（地番一致 / 街区代表点 / 町字代表点） |
 | `coord_note` | 文字列 | 座標についての補足 |
 | `as_of` | 日付 | 集計基準日 |
 | `progress_source_url` | URL | 進捗の出典 |
@@ -250,7 +250,7 @@
 | `prefecture` | 文字列 | 都道府県 |
 | `completion_date` | 日付 | 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄） |
 | `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
-| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
+| `coord_precision` | 文字列 | 座標の精度（地番一致 / 街区代表点 / 町字代表点） |
 | `coord_note` | 文字列 | 座標についての補足 |
 | `as_of` | 日付 | 集計基準日 |
 | `coord_source_url` | URL | 座標の出典 |

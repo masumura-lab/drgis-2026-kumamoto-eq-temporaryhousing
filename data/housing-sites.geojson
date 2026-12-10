@@ -1,0 +1,1968 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "D01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.615097,
+          32.509651
+        ]
+      },
+      "properties": {
+        "name": "毘舎丸",
+        "site_id": "D01",
+        "estate_ids": [
+          "D01"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市毘舎丸町337-1",
+        "units_total": 18,
+        "units_completed": 18,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%85%AB%E4%BB%A3%E5%B8%82%E6%AF%98%E8%88%8E%E4%B8%B8%E7%94%BA337-1",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.509651/130.615097/",
+        "allocations": [
+          {
+            "estate_id": "D01",
+            "municipality": "八代市",
+            "units": 18,
+            "completed_units": 18,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-11",
+            "move_in": "2026-10-05",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317436.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.649703,
+          32.562515
+        ]
+      },
+      "properties": {
+        "name": "鏡町",
+        "site_id": "D02",
+        "estate_ids": [
+          "D02"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町内田446-1",
+        "units_total": 17,
+        "units_completed": 17,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.562515/130.649703/",
+        "allocations": [
+          {
+            "estate_id": "D02",
+            "municipality": "八代市",
+            "units": 17,
+            "completed_units": 17,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-18",
+            "move_in": "2026-10-16",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317436.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.603256,
+          32.490974
+        ]
+      },
+      "properties": {
+        "name": "植柳上",
+        "site_id": "D03",
+        "estate_ids": [
+          "D03"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市植柳上町1-1",
+        "units_total": 34,
+        "units_completed": 34,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82.json",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.490974/130.603256/",
+        "allocations": [
+          {
+            "estate_id": "D03",
+            "municipality": "八代市",
+            "units": 34,
+            "completed_units": 34,
+            "structure": "木造",
+            "floors": "2階建て",
+            "initial_start": "2026-08-18",
+            "move_in": "2026-10-30",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317430.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.622262,
+          32.526859
+        ]
+      },
+      "properties": {
+        "name": "海士江",
+        "site_id": "D04",
+        "estate_ids": [
+          "D04"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市海士江町2596",
+        "units_total": 35,
+        "units_completed": 35,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82.json",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.526859/130.622262/",
+        "allocations": [
+          {
+            "estate_id": "D04",
+            "municipality": "八代市",
+            "units": 35,
+            "completed_units": 35,
+            "structure": "木造",
+            "floors": "1階建て／2階建て",
+            "initial_start": "2026-08-22",
+            "move_in": "2026-11-05",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317428.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.663577,
+          32.569352
+        ]
+      },
+      "properties": {
+        "name": "鏡ヶ池",
+        "site_id": "D05",
+        "estate_ids": [
+          "D05"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町上鏡526",
+        "units_total": 34,
+        "units_completed": 34,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.569352/130.663577/",
+        "allocations": [
+          {
+            "estate_id": "D05",
+            "municipality": "八代市",
+            "units": 34,
+            "completed_units": 34,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-26",
+            "move_in": "2026-11-01",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317631.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.587228,
+          32.523382
+        ]
+      },
+      "properties": {
+        "name": "沖町",
+        "site_id": "D06",
+        "estate_ids": [
+          "D06"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市沖町4002-1",
+        "units_total": 31,
+        "units_completed": 31,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.523382/130.587228/",
+        "allocations": [
+          {
+            "estate_id": "D06",
+            "municipality": "八代市",
+            "units": 31,
+            "completed_units": 31,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-09-07",
+            "move_in": "2026-11-25",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/318416.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.592999,
+          32.498292
+        ]
+      },
+      "properties": {
+        "name": "古城町",
+        "site_id": "D07",
+        "estate_ids": [
+          "D07"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市古城町2861-1",
+        "units_total": 34,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82.json",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.498292/130.592999/",
+        "allocations": [
+          {
+            "estate_id": "D07",
+            "municipality": "八代市",
+            "units": 34,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "2階建て",
+            "initial_start": "2026-09-18",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/319037.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.640549,
+          32.517063
+        ]
+      },
+      "properties": {
+        "name": "がめさん公園内",
+        "site_id": "D08",
+        "estate_ids": [
+          "D08"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市西片町1516",
+        "units_total": 44,
+        "units_completed": 44,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%85%AB%E4%BB%A3%E5%B8%82%E8%A5%BF%E7%89%87%E7%94%BA1516",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.517063/130.640549/",
+        "allocations": [
+          {
+            "estate_id": "D08",
+            "municipality": "八代市",
+            "units": 44,
+            "completed_units": 44,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-09-18",
+            "move_in": "2026-12-05",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323402.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.65632,
+          32.57185
+        ]
+      },
+      "properties": {
+        "name": "鏡わかあゆ",
+        "site_id": "S01",
+        "estate_ids": [
+          "D09",
+          "D38"
+        ],
+        "municipalities": [
+          "八代市",
+          "氷川町"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町鏡村937",
+        "units_total": 100,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "学校敷地の代表点",
+        "coordinate_source_url": "https://mapcarta.com/W1392025148",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.571850/130.656320/",
+        "allocations": [
+          {
+            "estate_id": "D09",
+            "municipality": "八代市",
+            "units": 60,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-01",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/319774.pdf#page=1"
+          },
+          {
+            "estate_id": "D38",
+            "municipality": "氷川町",
+            "units": 40,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-17",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/319774.pdf#page=1",
+            "additional_address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/320895.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.626751,
+          32.554811
+        ]
+      },
+      "properties": {
+        "name": "大還児童公園内",
+        "site_id": "D10",
+        "estate_ids": [
+          "D10"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町両出1270-1",
+        "units_total": 19,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.554811/130.626751/",
+        "allocations": [
+          {
+            "estate_id": "D10",
+            "municipality": "八代市",
+            "units": 19,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て／2階建て",
+            "initial_start": "2026-10-24",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323250.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.661469,
+          32.526344
+        ]
+      },
+      "properties": {
+        "name": "やまびこ公園内",
+        "site_id": "D11",
+        "estate_ids": [
+          "D11"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市興善寺町74",
+        "units_total": 51,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%85%AB%E4%BB%A3%E5%B8%82%E8%88%88%E5%96%84%E5%AF%BA%E7%94%BA74",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.526344/130.661469/",
+        "allocations": [
+          {
+            "estate_id": "D11",
+            "municipality": "八代市",
+            "units": 51,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て／2階建て",
+            "initial_start": "2026-10-30",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/321918.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.632503,
+          32.501302
+        ]
+      },
+      "properties": {
+        "name": "西宮町",
+        "site_id": "D12",
+        "estate_ids": [
+          "D12"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市西宮町1306-1",
+        "units_total": 45,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82.json",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.501302/130.632503/",
+        "allocations": [
+          {
+            "estate_id": "D12",
+            "municipality": "八代市",
+            "units": 45,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て／2階建て",
+            "initial_start": "2026-11-04",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322029.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.662176,
+          32.568492
+        ]
+      },
+      "properties": {
+        "name": "鏡町第2",
+        "site_id": "D13",
+        "estate_ids": [
+          "D13"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町鏡村709-1",
+        "units_total": 12,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.568492/130.662176/",
+        "allocations": [
+          {
+            "estate_id": "D13",
+            "municipality": "八代市",
+            "units": 12,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-18",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322675.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.65242,
+          32.569195
+        ]
+      },
+      "properties": {
+        "name": "鏡町第3",
+        "site_id": "D14",
+        "estate_ids": [
+          "D14"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町鏡427-1",
+        "units_total": 9,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.569195/130.652420/",
+        "allocations": [
+          {
+            "estate_id": "D14",
+            "municipality": "八代市",
+            "units": 9,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-12-01",
+            "move_in": "2027年2月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323259.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.666665,
+          32.562209
+        ]
+      },
+      "properties": {
+        "name": "下有佐児童公園内",
+        "site_id": "D15",
+        "estate_ids": [
+          "D15"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市鏡町下有佐532",
+        "units_total": 11,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.562209/130.666665/",
+        "allocations": [
+          {
+            "estate_id": "D15",
+            "municipality": "八代市",
+            "units": 11,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-12-01",
+            "move_in": "2027年2月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323259.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.58734,
+          32.51025
+        ]
+      },
+      "properties": {
+        "name": "三楽町",
+        "site_id": "D16",
+        "estate_ids": [
+          "D16"
+        ],
+        "municipalities": [
+          "八代市"
+        ],
+        "location_municipality": "八代市",
+        "address": "八代市三楽町3-8",
+        "units_total": 50,
+        "units_completed": 0,
+        "structures": [
+          "ムービングハウス"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "工場敷地の代表点",
+        "coordinate_source_url": "https://mapcarta.com/34729152",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.510250/130.587340/",
+        "allocations": [
+          {
+            "estate_id": "D16",
+            "municipality": "八代市",
+            "units": 50,
+            "completed_units": 0,
+            "structure": "ムービングハウス",
+            "floors": "1階建て",
+            "initial_start": "2026-12-04",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.660346,
+          32.687198
+        ]
+      },
+      "properties": {
+        "name": "浦田",
+        "site_id": "D17",
+        "estate_ids": [
+          "D17"
+        ],
+        "municipalities": [
+          "宇土市"
+        ],
+        "location_municipality": "宇土市",
+        "address": "宇土市浦田町1",
+        "units_total": 17,
+        "units_completed": 17,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9C%9F%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.687198/130.660346/",
+        "allocations": [
+          {
+            "estate_id": "D17",
+            "municipality": "宇土市",
+            "units": 17,
+            "completed_units": 17,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-22",
+            "move_in": "2026-10-16",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317428.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.648788,
+          32.689466
+        ]
+      },
+      "properties": {
+        "name": "高柳",
+        "site_id": "D18",
+        "estate_ids": [
+          "D18"
+        ],
+        "municipalities": [
+          "宇土市"
+        ],
+        "location_municipality": "宇土市",
+        "address": "宇土市高柳町138",
+        "units_total": 45,
+        "units_completed": 45,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9C%9F%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.689466/130.648788/",
+        "allocations": [
+          {
+            "estate_id": "D18",
+            "municipality": "宇土市",
+            "units": 45,
+            "completed_units": 45,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-29",
+            "move_in": "2026-11-03",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/318069.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.662689,
+          32.680759
+        ]
+      },
+      "properties": {
+        "name": "南段原",
+        "site_id": "D19",
+        "estate_ids": [
+          "D19"
+        ],
+        "municipalities": [
+          "宇土市"
+        ],
+        "location_municipality": "宇土市",
+        "address": "宇土市南段原町161-9",
+        "units_total": 28,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%AE%87%E5%9C%9F%E5%B8%82%E5%8D%97%E6%AE%B5%E5%8E%9F%E7%94%BA161-9",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.680759/130.662689/",
+        "allocations": [
+          {
+            "estate_id": "D19",
+            "municipality": "宇土市",
+            "units": 28,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-10",
+            "move_in": "2026年12月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/320111.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.702164,
+          32.659712
+        ]
+      },
+      "properties": {
+        "name": "当尾",
+        "site_id": "D20",
+        "estate_ids": [
+          "D20"
+        ],
+        "municipalities": [
+          "宇城市"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市松橋町曲野1624-22",
+        "units_total": 78,
+        "units_completed": 58,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.659712/130.702164/",
+        "allocations": [
+          {
+            "estate_id": "D20",
+            "municipality": "宇城市",
+            "units": 78,
+            "completed_units": 58,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-03",
+            "move_in": "2026-09-23 ～ 2026年12月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317443.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.683602,
+          32.6074
+        ]
+      },
+      "properties": {
+        "name": "小川",
+        "site_id": "D21",
+        "estate_ids": [
+          "D21"
+        ],
+        "municipalities": [
+          "宇城市"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市小川町南新田564-8",
+        "units_total": 36,
+        "units_completed": 36,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.607400/130.683602/",
+        "allocations": [
+          {
+            "estate_id": "D21",
+            "municipality": "宇城市",
+            "units": 36,
+            "completed_units": 36,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-03",
+            "move_in": "2026-09-29 ～ 2026-11-09",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317443.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.752668,
+          32.633794
+        ]
+      },
+      "properties": {
+        "name": "豊野",
+        "site_id": "D22",
+        "estate_ids": [
+          "D22"
+        ],
+        "municipalities": [
+          "宇城市"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市豊野町糸石2966",
+        "units_total": 57,
+        "units_completed": 35,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.633794/130.752668/",
+        "allocations": [
+          {
+            "estate_id": "D22",
+            "municipality": "宇城市",
+            "units": 57,
+            "completed_units": 35,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-03",
+            "move_in": "2026-09-30 ～ 2026年12月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317443.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D23",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.693327,
+          32.600849
+        ]
+      },
+      "properties": {
+        "name": "小川駅西",
+        "site_id": "D23",
+        "estate_ids": [
+          "D23"
+        ],
+        "municipalities": [
+          "宇城市"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市小川町川尻314-2",
+        "units_total": 36,
+        "units_completed": 20,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.600849/130.693327/",
+        "allocations": [
+          {
+            "estate_id": "D23",
+            "municipality": "宇城市",
+            "units": 36,
+            "completed_units": 20,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-29",
+            "move_in": "2026-11-16 ～ 2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/318069.pdf#page=1",
+            "additional_address_source_url": "https://www.city.uki.kumamoto.jp/resource.php?e=43914400e7cfdee59b3668d3d14bee3de7780833155906af2991dccdf6c92200ffc42bf2acb3a9d26c1d4e0fb7999c2b#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.70064,
+          32.599674
+        ]
+      },
+      "properties": {
+        "name": "小川北新田",
+        "site_id": "D24",
+        "estate_ids": [
+          "D24"
+        ],
+        "municipalities": [
+          "宇城市"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市小川町北新田491-1",
+        "units_total": 30,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.599674/130.700640/",
+        "allocations": [
+          {
+            "estate_id": "D24",
+            "municipality": "宇城市",
+            "units": 30,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-14",
+            "move_in": "2027年2月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/320305.pdf#page=1",
+            "additional_address_source_url": "https://www.city.uki.kumamoto.jp/resource.php?e=43914400e7cfdee59b3668d3d14bee3de7780833155906af2991dccdf6c92200ffc42bf2acb3a9d26c1d4e0fb7999c2b#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.701394,
+          32.640693
+        ]
+      },
+      "properties": {
+        "name": "博物館ネットワークセンター",
+        "site_id": "S02",
+        "estate_ids": [
+          "D25",
+          "D44"
+        ],
+        "municipalities": [
+          "宇城市",
+          "氷川町"
+        ],
+        "location_municipality": "宇城市",
+        "address": "宇城市松橋町豊福1895-1",
+        "units_total": 74,
+        "units_completed": 0,
+        "structures": [
+          "ムービングハウス"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%AE%87%E5%9F%8E%E5%B8%82-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.640693/130.701394/",
+        "allocations": [
+          {
+            "estate_id": "D25",
+            "municipality": "宇城市",
+            "units": 42,
+            "completed_units": 0,
+            "structure": "ムービングハウス",
+            "floors": "1階建て",
+            "initial_start": "2026-11-16",
+            "move_in": "2026年12月下旬 ～ 2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322547.pdf#page=1"
+          },
+          {
+            "estate_id": "D44",
+            "municipality": "氷川町",
+            "units": 32,
+            "completed_units": 0,
+            "structure": "ムービングハウス",
+            "floors": "1階建て",
+            "initial_start": "2026-11-16",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322547.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.788802,
+          32.638814
+        ]
+      },
+      "properties": {
+        "name": "中央庁舎",
+        "site_id": "D26",
+        "estate_ids": [
+          "D26"
+        ],
+        "municipalities": [
+          "美里町"
+        ],
+        "location_municipality": "美里町",
+        "address": "下益城郡美里町馬場1110",
+        "units_total": 34,
+        "units_completed": 34,
+        "structures": [
+          "木造",
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E4%B8%8B%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%BE%8E%E9%87%8C%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.638814/130.788802/",
+        "allocations": [
+          {
+            "estate_id": "D26",
+            "municipality": "美里町",
+            "units": 34,
+            "completed_units": 34,
+            "structure": "木造／軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-09",
+            "move_in": "2026-10-10 ～ 2026-11-16",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317441.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.792263,
+          32.646338
+        ]
+      },
+      "properties": {
+        "name": "町営球技場",
+        "site_id": "D27",
+        "estate_ids": [
+          "D27"
+        ],
+        "municipalities": [
+          "美里町"
+        ],
+        "location_municipality": "美里町",
+        "address": "下益城郡美里町馬場537-2",
+        "units_total": 60,
+        "units_completed": 60,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E4%B8%8B%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%BE%8E%E9%87%8C%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.646338/130.792263/",
+        "allocations": [
+          {
+            "estate_id": "D27",
+            "municipality": "美里町",
+            "units": 60,
+            "completed_units": 60,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-22",
+            "move_in": "2026-10-03 ～ 2026-10-19",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317428.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.867778,
+          32.621987
+        ]
+      },
+      "properties": {
+        "name": "砥用庁舎",
+        "site_id": "D28",
+        "estate_ids": [
+          "D28"
+        ],
+        "municipalities": [
+          "美里町"
+        ],
+        "location_municipality": "美里町",
+        "address": "下益城郡美里町三和430",
+        "units_total": 7,
+        "units_completed": 7,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E4%B8%8B%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%BE%8E%E9%87%8C%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.621987/130.867778/",
+        "allocations": [
+          {
+            "estate_id": "D28",
+            "municipality": "美里町",
+            "units": 7,
+            "completed_units": 7,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-20",
+            "move_in": "2026-11-30",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/321234.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.800474,
+          32.631091
+        ]
+      },
+      "properties": {
+        "name": "カントリーパーク",
+        "site_id": "D29",
+        "estate_ids": [
+          "D29"
+        ],
+        "municipalities": [
+          "美里町"
+        ],
+        "location_municipality": "美里町",
+        "address": "下益城郡美里町中郡1887",
+        "units_total": 19,
+        "units_completed": 0,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E4%B8%8B%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%BE%8E%E9%87%8C%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.631091/130.800474/",
+        "allocations": [
+          {
+            "estate_id": "D29",
+            "municipality": "美里町",
+            "units": 19,
+            "completed_units": 0,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-06",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322231.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.770203,
+          32.697773
+        ]
+      },
+      "properties": {
+        "name": "乙女",
+        "site_id": "D30",
+        "estate_ids": [
+          "D30"
+        ],
+        "municipalities": [
+          "甲佐町"
+        ],
+        "location_municipality": "甲佐町",
+        "address": "上益城郡甲佐町田口383-2",
+        "units_total": 31,
+        "units_completed": 31,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E4%B8%8A%E7%9B%8A%E5%9F%8E%E9%83%A1%E7%94%B2%E4%BD%90%E7%94%BA%E7%94%B0%E5%8F%A3383-2",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.697773/130.770203/",
+        "allocations": [
+          {
+            "estate_id": "D30",
+            "municipality": "甲佐町",
+            "units": 31,
+            "completed_units": 31,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-18",
+            "move_in": "2026-09-28 ～ 2026-10-24",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317430.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D31",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.707108,
+          32.581859
+        ]
+      },
+      "properties": {
+        "name": "吉本",
+        "site_id": "D31",
+        "estate_ids": [
+          "D31"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町高塚895",
+        "units_total": 27,
+        "units_completed": 27,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.581859/130.707108/",
+        "allocations": [
+          {
+            "estate_id": "D31",
+            "municipality": "氷川町",
+            "units": 27,
+            "completed_units": 27,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-03",
+            "move_in": "2026-09-05 ～ 2026-10-26",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317443.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.675631,
+          32.55585
+        ]
+      },
+      "properties": {
+        "name": "宮原防災公園",
+        "site_id": "D32",
+        "estate_ids": [
+          "D32"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町宮原82",
+        "units_total": 24,
+        "units_completed": 24,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.555850/130.675631/",
+        "allocations": [
+          {
+            "estate_id": "D32",
+            "municipality": "氷川町",
+            "units": 24,
+            "completed_units": 24,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-10",
+            "move_in": "2026-09-24",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317439.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D33",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.663005,
+          32.58274
+        ]
+      },
+      "properties": {
+        "name": "鹿島",
+        "site_id": "D33",
+        "estate_ids": [
+          "D33"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町鹿島1654-1",
+        "units_total": 18,
+        "units_completed": 18,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.582740/130.663005/",
+        "allocations": [
+          {
+            "estate_id": "D33",
+            "municipality": "氷川町",
+            "units": 18,
+            "completed_units": 18,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-08-10",
+            "move_in": "2026-09-10",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317439.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.685043,
+          32.554554
+        ]
+      },
+      "properties": {
+        "name": "新村",
+        "site_id": "D34",
+        "estate_ids": [
+          "D34"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町宮原334",
+        "units_total": 13,
+        "units_completed": 13,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "町字代表点（敷地未特定）",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA%E5%AE%AE%E5%8E%9F334",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#15/32.554554/130.685043/",
+        "allocations": [
+          {
+            "estate_id": "D34",
+            "municipality": "氷川町",
+            "units": 13,
+            "completed_units": 13,
+            "structure": "軽量鉄骨造",
+            "floors": "2階建て",
+            "initial_start": "2026-08-13",
+            "move_in": "2026-10-04",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/317433.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.67226,
+          32.542364
+        ]
+      },
+      "properties": {
+        "name": "栫",
+        "site_id": "D35",
+        "estate_ids": [
+          "D35"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町栫423-1",
+        "units_total": 12,
+        "units_completed": 12,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.542364/130.672260/",
+        "allocations": [
+          {
+            "estate_id": "D35",
+            "municipality": "氷川町",
+            "units": 12,
+            "completed_units": 12,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-09-18",
+            "move_in": "2026-11-20",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/319037.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D36",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.674032,
+          32.555527
+        ]
+      },
+      "properties": {
+        "name": "下宮",
+        "site_id": "D36",
+        "estate_ids": [
+          "D36"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町宮原40-1",
+        "units_total": 60,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.555527/130.674032/",
+        "allocations": [
+          {
+            "estate_id": "D36",
+            "municipality": "氷川町",
+            "units": 60,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-14",
+            "move_in": "2027年2月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/320305.pdf#page=1",
+            "additional_address_source_url": "https://www.town.hikawa.kumamoto.jp/bousai/kiji0036904/index.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D37",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.683883,
+          32.560935
+        ]
+      },
+      "properties": {
+        "name": "法道寺",
+        "site_id": "D37",
+        "estate_ids": [
+          "D37"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町野津915",
+        "units_total": 8,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.560935/130.683883/",
+        "allocations": [
+          {
+            "estate_id": "D37",
+            "municipality": "氷川町",
+            "units": 8,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-17",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/320895.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D39",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.654087,
+          32.5871
+        ]
+      },
+      "properties": {
+        "name": "南鹿野",
+        "site_id": "D39",
+        "estate_ids": [
+          "D39"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町鹿野685-2",
+        "units_total": 11,
+        "units_completed": 0,
+        "structures": [
+          "軽量鉄骨造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.587100/130.654087/",
+        "allocations": [
+          {
+            "estate_id": "D39",
+            "municipality": "氷川町",
+            "units": 11,
+            "completed_units": 0,
+            "structure": "軽量鉄骨造",
+            "floors": "1階建て",
+            "initial_start": "2026-10-24",
+            "move_in": "2026年12月中旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323250.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.691979,
+          32.571334
+        ]
+      },
+      "properties": {
+        "name": "北川",
+        "site_id": "D40",
+        "estate_ids": [
+          "D40"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町大野538-1",
+        "units_total": 5,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致（字下松尾）",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.571334/130.691979/",
+        "allocations": [
+          {
+            "estate_id": "D40",
+            "municipality": "氷川町",
+            "units": 5,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-06",
+            "move_in": "2026年12月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322231.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D41",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.680005,
+          32.565347
+        ]
+      },
+      "properties": {
+        "name": "高野道北",
+        "site_id": "D41",
+        "estate_ids": [
+          "D41"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町野津1156-1",
+        "units_total": 18,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.565347/130.680005/",
+        "allocations": [
+          {
+            "estate_id": "D41",
+            "municipality": "氷川町",
+            "units": 18,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-11",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322548.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D42",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.680225,
+          32.564399
+        ]
+      },
+      "properties": {
+        "name": "高野道南",
+        "site_id": "D42",
+        "estate_ids": [
+          "D42"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町野津1186",
+        "units_total": 16,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.564399/130.680225/",
+        "allocations": [
+          {
+            "estate_id": "D42",
+            "municipality": "氷川町",
+            "units": 16,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-11",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322548.pdf#page=1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D43",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.677427,
+          32.58087
+        ]
+      },
+      "properties": {
+        "name": "立石",
+        "site_id": "D43",
+        "estate_ids": [
+          "D43"
+        ],
+        "municipalities": [
+          "氷川町"
+        ],
+        "location_municipality": "氷川町",
+        "address": "八代郡氷川町野津3070-1",
+        "units_total": 14,
+        "units_completed": 0,
+        "structures": [
+          "木造"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E5%85%AB%E4%BB%A3%E9%83%A1%E6%B0%B7%E5%B7%9D%E7%94%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf#page=2",
+        "map_url": "https://maps.gsi.go.jp/#17/32.580870/130.677427/",
+        "allocations": [
+          {
+            "estate_id": "D43",
+            "municipality": "氷川町",
+            "units": 14,
+            "completed_units": 0,
+            "structure": "木造",
+            "floors": "1階建て",
+            "initial_start": "2026-11-12",
+            "move_in": "2027年1月下旬",
+            "address_source_url": "https://www.pref.kumamoto.jp/uploaded/attachment/322382.pdf#page=1"
+          }
+        ]
+      }
+    }
+  ]
+}

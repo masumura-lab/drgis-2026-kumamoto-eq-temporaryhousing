@@ -12,12 +12,14 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/housing-sites.geojson](data/housing-sites.geojson) | 45敷地の点（JGD2011）。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 敷地の位置。45敷地の点（JGD2011）。属性は位置に関する列に絞り、戸数・構造・進捗は `estate_ids` で団地一覧と結合して得る。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
 | [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
 | [data/construction-phases.csv](data/construction-phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
 
-リリースには、4つをまとめた GeoPackage（`drgis-2026-kumamoto-eq-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の点を結合できます。
+リリースには、4つをまとめた GeoPackage（`drgis-2026-kumamoto-eq-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の位置を結合できます。
+
+どの表にも、ほかの災害の仮設住宅データと結合できるよう、アーカイブ共通の列 `event`（災害コード）・`disaster_name`（災害名）・`prefecture`（都道府県）を入れています。`completion_date` は全期完成した団地の最後の期の完成日、`provision_end`（供与終了時期）は未公表のため空欄です。
 
 ## 市町村別・構造別グラフ
 
@@ -107,7 +109,7 @@
 
 | ファイル | 内容 | ジオメトリ |
 |---|---|---|
-| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のレイヤー `housing_sites_points` / `drgis-2026-kumamoto-eq-temporaryhousing_housing_sites_points.geojson` | 応急住宅団地の敷地（点） | Point |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のレイヤー `housing_sites_points` / `drgis-2026-kumamoto-eq-temporaryhousing_housing_sites_points.geojson` | 敷地の位置 | Point |
 | `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `housing_sites` / `drgis-2026-kumamoto-eq-temporaryhousing_housing_sites.csv` | 団地一覧 | 表（CSV） |
 | `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `construction_phases` / `drgis-2026-kumamoto-eq-temporaryhousing_construction_phases.csv` | 期別整備一覧 | 表（CSV） |
 | `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `municipality_summary` / `drgis-2026-kumamoto-eq-temporaryhousing_municipality_summary.csv` | 市町村別集計 | 表（CSV） |
@@ -145,27 +147,6 @@
 
 ## 属性の定義
 
-### 空間データの属性
-
-| 列名 | 型 | 説明 |
-|---|---|---|
-| `site_id` | 文字列 | 敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01 |
-| `name` | 文字列 | 団地名（仮称を含む） |
-| `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
-| `location_municipality` | 文字列 | 所在地の市町村 |
-| `address` | 文字列 | 所在地（公表資料による。番地の区切りは半角ハイフン） |
-| `estate_ids` | 文字列 | この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）と結合できる |
-| `municipalities` | 文字列 | 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り） |
-| `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
-| `units` | 整数 | 整備戸数（敷地内の全団地の合計）（単位：戸） |
-| `units_completed` | 整数 | 完了戸数（完成した期の戸数の合計）（単位：戸） |
-| `structure` | 文字列 | 構造（木造 / 軽量鉄骨造 / ムービングハウス / プレハブ。複数はセミコロン区切り） |
-| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
-| `coord_note` | 文字列 | 座標についての補足 |
-| `as_of` | 日付 | 集計基準日 |
-| `coord_source_url` | URL | 座標の出典 |
-| `map_url` | URL | 地理院地図で位置を表示するURL |
-
 ### 表「団地一覧」（`housing_sites`）の列
 
 1行が1団地。同じ敷地に複数市町分がある場合は県の集計に従い市町ごとに別の行とする
@@ -175,10 +156,13 @@
 | 列名 | 型 | 説明 |
 |---|---|---|
 | `estate_id` | 文字列 | 団地ID（この一覧での照合用） |
+| `event` | 文字列 | 災害コード（アーカイブ共通。2026-kumamoto-eq） |
+| `disaster_name` | 文字列 | 災害名 |
+| `prefecture` | 文字列 | 都道府県 |
 | `municipality` | 文字列 | 集計上の市町村 |
 | `name` | 文字列 | 団地名（仮称を含む） |
 | `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
-| `site_id` | 文字列 | 敷地ID。housing-sites.geojson と結合できる |
+| `site_id` | 文字列 | 敷地ID。housing-sites.geojson（敷地の位置）と結合できる |
 | `location_municipality` | 文字列 | 所在地の市町村 |
 | `address` | 文字列 | 所在地 |
 | `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
@@ -189,10 +173,12 @@
 | `floors` | 文字列 | 階数（複数はセミコロン区切り。熊本市分は空欄） |
 | `start_date` | 日付 | 初回着手日 |
 | `move_in_text` | 文字列 | 入居開始・予定（表示用。複数期は最初と最後を「～」で結ぶ。日付は phases を参照） |
+| `completion_date` | 日付 | 完成日（全期完成した団地の最後の期の完成日。未完成・熊本市分は空欄） |
+| `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
 | `status` | 文字列 | 施工状況（全期完成 / 一部完成 / 整備中。工程は phases を参照） |
 | `status_note` | 文字列 | 施工状況の補足 |
-| `lat` | 数値 | 緯度（JGD2011 |
-| `lon` | 数値 | 経度（JGD2011 |
+| `lat` | 数値 | 緯度（JGD2011、十進度） |
+| `lon` | 数値 | 経度（JGD2011、十進度） |
 | `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
 | `coord_note` | 文字列 | 座標についての補足 |
 | `as_of` | 日付 | 集計基準日 |
@@ -211,6 +197,9 @@
 | 列名 | 型 | 説明 |
 |---|---|---|
 | `estate_id` | 文字列 | 団地ID |
+| `event` | 文字列 | 災害コード（アーカイブ共通。2026-kumamoto-eq） |
+| `disaster_name` | 文字列 | 災害名 |
+| `prefecture` | 文字列 | 都道府県 |
 | `municipality` | 文字列 | 集計上の市町村 |
 | `name` | 文字列 | 団地名 |
 | `phase` | 文字列 | 整備期（一括 / 第1期 / 第2期 …） |
@@ -222,7 +211,8 @@
 | `move_in_date` | 日付 | 入居開始日・予定日（日まで公表されている場合） |
 | `move_in_period` | 文字列 | 入居予定時期（日まで公表されていない場合。例：2027年1月下旬） |
 | `move_in_type` | 文字列 | 入居欄の区分（入居開始 / 予定 / 基準日以前の記載日） |
-| `completion_date` | 日付 | 完成日 |
+| `completion_date` | 日付 | 完成日（熊本市分は空欄） |
+| `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
 | `stage` | 文字列 | 施工状況（完成 / 本体工事 / 内装工事 / 外構工事 / 基礎工事 / 整地工事 / 地盤改良工事） |
 | `stage_note` | 文字列 | 施工状況の補足 |
 | `as_of` | 日付 | 集計基準日 |
@@ -242,6 +232,27 @@
 | `units_completed` | 整数 | 完了戸数（単位：戸） |
 | `as_of` | 日付 | 集計基準日 |
 | `check_note` | 文字列 | 県公表値との照合結果 |
+
+### 敷地の位置（`housing_sites_points`）の属性
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `site_id` | 文字列 | 敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01、S02） |
+| `name` | 文字列 | 敷地名（団地名。仮称を含む） |
+| `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
+| `location_municipality` | 文字列 | 所在地の市町村 |
+| `address` | 文字列 | 所在地（公表資料による。番地の区切りは半角ハイフン） |
+| `estate_ids` | 文字列 | この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）の estate_id と結合すると、戸数・構造・進捗が得られる |
+| `event` | 文字列 | 災害コード（アーカイブ共通。2026-kumamoto-eq） |
+| `disaster_name` | 文字列 | 災害名 |
+| `prefecture` | 文字列 | 都道府県 |
+| `completion_date` | 日付 | 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄） |
+| `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
+| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
+| `coord_note` | 文字列 | 座標についての補足 |
+| `as_of` | 日付 | 集計基準日 |
+| `coord_source_url` | URL | 座標の出典 |
+| `map_url` | URL | 地理院地図で位置を表示するURL |
 
 ## 関連情報
 

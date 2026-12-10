@@ -55,8 +55,8 @@ accuracy: |
 crs: 6668                       # JGD2011（地理座標）
 
 files:
-  - id: sites
-    path: data/sites.geojson
+  - id: housing_sites_points
+    path: data/housing-sites.geojson
     title: 応急住宅団地の敷地（点）
     geometry_type: Point
 
@@ -66,7 +66,7 @@ attributes:
   - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
   - {name: location_municipality, type: string, description: 所在地の市町村}
   - {name: address, type: string, description: 所在地（公表資料による。番地の区切りは半角ハイフン）}
-  - {name: estate_ids, type: string, description: この敷地にある団地のID（複数はセミコロン区切り）。表 estates と結合できる}
+  - {name: estate_ids, type: string, description: この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）と結合できる}
   - {name: municipalities, type: string, description: 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り）}
   - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
   - {name: units, type: integer, description: 整備戸数（敷地内の全団地の合計）, unit: 戸}
@@ -79,8 +79,8 @@ attributes:
   - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
 
 tables:
-  - id: estates
-    path: data/estates.csv
+  - id: housing_sites
+    path: data/housing-sites.csv
     title: 団地一覧
     description: 1行が1団地。同じ敷地に複数市町分がある場合は県の集計に従い市町ごとに別の行とする
     key: [estate_id]
@@ -91,7 +91,7 @@ tables:
       - {name: municipality, type: string, description: 集計上の市町村}
       - {name: name, type: string, description: 団地名（仮称を含む）}
       - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
-      - {name: site_id, type: string, description: 敷地ID。sites と結合できる}
+      - {name: site_id, type: string, description: 敷地ID。housing-sites.geojson と結合できる}
       - {name: location_municipality, type: string, description: 所在地の市町村}
       - {name: address, type: string, description: 所在地}
       - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
@@ -114,8 +114,8 @@ tables:
       - {name: address_source_url_2, type: url, description: 所在地の補足資料}
       - {name: coord_source_url, type: url, description: 座標の出典}
       - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
-  - id: phases
-    path: data/phases.csv
+  - id: construction_phases
+    path: data/construction-phases.csv
     title: 期別整備一覧
     description: 1行が1団地の1整備期。単一の整備区分は「一括」
     key: [estate_id, phase]

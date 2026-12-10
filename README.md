@@ -12,9 +12,9 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/sites.geojson](data/sites.geojson) | 45敷地の点（JGD2011）。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
-| [data/estates.csv](data/estates.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
-| [data/phases.csv](data/phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 45敷地の点（JGD2011）。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
+| [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
+| [data/construction-phases.csv](data/construction-phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
 
 リリースには、4つをまとめた GeoPackage（`drgis-2026-kumamoto-eq-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の点を結合できます。
@@ -107,9 +107,9 @@
 
 | ファイル | 内容 | ジオメトリ |
 |---|---|---|
-| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のレイヤー `sites` / `drgis-2026-kumamoto-eq-temporaryhousing_sites.geojson` | 応急住宅団地の敷地（点） | Point |
-| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `estates` / `drgis-2026-kumamoto-eq-temporaryhousing_estates.csv` | 団地一覧 | 表（CSV） |
-| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `phases` / `drgis-2026-kumamoto-eq-temporaryhousing_phases.csv` | 期別整備一覧 | 表（CSV） |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のレイヤー `housing_sites_points` / `drgis-2026-kumamoto-eq-temporaryhousing_housing_sites_points.geojson` | 応急住宅団地の敷地（点） | Point |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `housing_sites` / `drgis-2026-kumamoto-eq-temporaryhousing_housing_sites.csv` | 団地一覧 | 表（CSV） |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `construction_phases` / `drgis-2026-kumamoto-eq-temporaryhousing_construction_phases.csv` | 期別整備一覧 | 表（CSV） |
 | `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `municipality_summary` / `drgis-2026-kumamoto-eq-temporaryhousing_municipality_summary.csv` | 市町村別集計 | 表（CSV） |
 
 ## 元のデータ（出典資料）
@@ -154,7 +154,7 @@
 | `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
 | `location_municipality` | 文字列 | 所在地の市町村 |
 | `address` | 文字列 | 所在地（公表資料による。番地の区切りは半角ハイフン） |
-| `estate_ids` | 文字列 | この敷地にある団地のID（複数はセミコロン区切り）。表 estates と結合できる |
+| `estate_ids` | 文字列 | この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）と結合できる |
 | `municipalities` | 文字列 | 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り） |
 | `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
 | `units` | 整数 | 整備戸数（敷地内の全団地の合計）（単位：戸） |
@@ -166,7 +166,7 @@
 | `coord_source_url` | URL | 座標の出典 |
 | `map_url` | URL | 地理院地図で位置を表示するURL |
 
-### 表「団地一覧」（`estates`）の列
+### 表「団地一覧」（`housing_sites`）の列
 
 1行が1団地。同じ敷地に複数市町分がある場合は県の集計に従い市町ごとに別の行とする
 
@@ -178,7 +178,7 @@
 | `municipality` | 文字列 | 集計上の市町村 |
 | `name` | 文字列 | 団地名（仮称を含む） |
 | `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
-| `site_id` | 文字列 | 敷地ID。sites と結合できる |
+| `site_id` | 文字列 | 敷地ID。housing-sites.geojson と結合できる |
 | `location_municipality` | 文字列 | 所在地の市町村 |
 | `address` | 文字列 | 所在地 |
 | `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
@@ -202,7 +202,7 @@
 | `coord_source_url` | URL | 座標の出典 |
 | `map_url` | URL | 地理院地図で位置を表示するURL |
 
-### 表「期別整備一覧」（`phases`）の列
+### 表「期別整備一覧」（`construction_phases`）の列
 
 1行が1団地の1整備期。単一の整備区分は「一括」
 

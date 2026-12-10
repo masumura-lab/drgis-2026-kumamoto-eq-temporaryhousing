@@ -261,8 +261,8 @@ function load(url, parse) {
 }
 
 Promise.all([
-  load("data/sites.geojson", (response) => response.json()),
-  load("data/estates.csv", (response) => response.text().then(parseCsv))
+  load("data/housing-sites.geojson", (response) => response.json()),
+  load("data/housing-sites.csv", (response) => response.text().then(parseCsv))
 ])
   .then(showEstates)
   .catch((error) => {

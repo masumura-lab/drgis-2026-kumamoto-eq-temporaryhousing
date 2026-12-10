@@ -16,8 +16,8 @@ event: 2026-kumamoto-eq
 regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
 period: "2026-"
 version: 1.0.0
-release_date: "2026-12-10"     # TODO: 実際の初回リリース日
-concept_doi: null
+release_date: "2026-12-10"
+concept_doi: 10.5281/zenodo.25074421
 
 creators:
   - family_name: 益邑

@@ -5,7 +5,8 @@
 - 最新版のダウンロード：[Releases](../../releases/latest)
 - ダッシュボード（地図・一覧）：https://masumura-lab.github.io/drgis-2026-kumamoto-eq-temporaryhousing/
 - ライセンス：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
-- 引用：このリポジトリの「Cite this repository」または Zenodo の DOI を使ってください
+- DOI：[10.5281/zenodo.25074421](https://doi.org/10.5281/zenodo.25074421)（すべての版に共通）
+- 引用：このリポジトリの「Cite this repository」または上の DOI を使ってください
 - 列の説明：[metadata.yml](metadata.yml)
 
 ## ファイル
@@ -104,6 +105,7 @@
 | 版 | 1.0.0 |
 | 作成者 | 益邑明伸（工学院大学） |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
+| DOI | [10.5281/zenodo.25074421](https://doi.org/10.5281/zenodo.25074421) |
 
 ### ファイル
 

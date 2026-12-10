@@ -3,7 +3,7 @@
 [災害復興GISデータアーカイブ](https://masumura-lab.jp/dr_gis/) のデータセットです。熊本県の**2026年12月4日現在**の発表と熊本市の公表資料をもとに、建設型応急住宅を整理しています。県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、掲載合計は**47団地・1,372戸**です。うち完了は25団地・700戸です。整備は進行中のため、県の公表にあわせて更新します。
 
 - 最新版のダウンロード：[Releases](../../releases/latest)
-- ダッシュボード（地図・一覧）：https://masumura-lab.github.io/R08-Kumamoto-EQ-temporary-housing/
+- ダッシュボード（地図・一覧）：https://masumura-lab.github.io/drgis-2026-kumamoto-eq-temporaryhousing/
 - ライセンス：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
 - 引用：このリポジトリの「Cite this repository」または Zenodo の DOI を使ってください
 - 列の説明：[metadata.yml](metadata.yml)
@@ -245,7 +245,7 @@
 
 ## 関連情報
 
-- 地図：[令和8年熊本地震の建設型応急住宅団地（ダッシュボード）](https://masumura-lab.github.io/R08-Kumamoto-EQ-temporary-housing/)
+- 地図：[令和8年熊本地震の建設型応急住宅団地（ダッシュボード）](https://masumura-lab.github.io/drgis-2026-kumamoto-eq-temporaryhousing/)
 
 ## 引用
 

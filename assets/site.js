@@ -44,8 +44,8 @@ function summarize(allocations) {
 }
 
 function renderSummary(allocations, municipalities, asOf) {
-  const county = allocations.filter((row) => row.data_scope !== "熊本市資料");
-  const city = allocations.filter((row) => row.data_scope === "熊本市資料");
+  const county = allocations.filter((row) => row.scope !== "熊本市資料");
+  const city = allocations.filter((row) => row.scope === "熊本市資料");
   const total = summarize(allocations);
   setFigure("estate-total", total[0], "団地");
   setFigure("unit-total", total[1], "戸");
@@ -80,7 +80,7 @@ function popupFor(site, allocations) {
   container.append(
     element("strong", p.name, "popup-title"),
     element("p", [p.address, p.facility].filter(Boolean).join("　")),
-    element("p", "座標の精度 " + p.coordinate_precision)
+    element("p", "座標の精度 " + p.coord_precision)
   );
   const list = element("ul");
   for (const row of allocations) {
@@ -94,7 +94,7 @@ function popupFor(site, allocations) {
   for (const link of [
     sourceLink(p.map_url, "地理院地図"),
     sourceLink(allocations[0].address_source_url, "所在地資料"),
-    sourceLink(p.progress_source_url, "進捗資料")
+    sourceLink(allocations[0].progress_source_url, "進捗資料")
   ].filter(Boolean)) links.append(link);
   container.append(links);
   return container;
@@ -129,7 +129,7 @@ function drawMap(mapState, rows) {
   for (const [site, allocations] of visibleSites) {
     const [lon, lat] = site.geometry.coordinates;
     const p = site.properties;
-    const approximate = p.coordinate_precision.startsWith("町字");
+    const approximate = p.coord_precision.startsWith("町字");
     const className = approximate ? "site-marker approximate" : "site-marker";
     const icon = L.divIcon({ html: "<span></span>", className, iconSize: [26, 26] });
     const title = p.name + (approximate ? "（町字代表点）" : "");
@@ -183,12 +183,44 @@ function normalize(text) {
   return text.normalize("NFKC").toLocaleLowerCase("ja-JP");
 }
 
-function showEstates(collection) {
-  const allocations = collection.features.flatMap((site) =>
-    site.properties.allocations.map((row) => ({ ...row, site })));
+// RFC 4180 の CSV を、見出し行をキーにしたオブジェクトの配列にする
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const [header, ...body] = rows.filter((r) => r.some(Boolean));
+  return body.map((r) => Object.fromEntries(header.map((key, i) => [key, r[i] ?? ""])));
+}
+
+const listText = (value) => (value || "").split(";").filter(Boolean).join("／");
+
+function showEstates([collection, estates]) {
+  const sites = new Map(collection.features.map((site) => [site.properties.site_id, site]));
+  const allocations = estates.map((row) => ({
+    ...row,
+    units: Number(row.units),
+    completed_units: Number(row.units_completed),
+    structure: listText(row.structure),
+    floors: listText(row.floors),
+    move_in: row.move_in_text,
+    site: sites.get(row.site_id)
+  })).filter((row) => row.site);
   allocations.sort((a, b) => a.estate_id.localeCompare(b.estate_id));
   const municipalities = [...new Set(allocations.map((row) => row.municipality))];
-  renderSummary(allocations, municipalities, collection.features[0].properties.as_of);
+  renderSummary(allocations, municipalities, estates[0].as_of);
 
   const mapState = setUpMap();
   const municipality = byId("municipality");
@@ -221,11 +253,17 @@ function showEstates(collection) {
   render();
 }
 
-fetch("data/housing-sites.geojson")
-  .then((response) => {
-    if (!response.ok) throw new Error("Cannot load housing data " + response.status);
-    return response.json();
-  })
+function load(url, parse) {
+  return fetch(url).then((response) => {
+    if (!response.ok) throw new Error("Cannot load " + url + " " + response.status);
+    return parse(response);
+  });
+}
+
+Promise.all([
+  load("data/housing-sites.geojson", (response) => response.json()),
+  load("data/housing-sites.csv", (response) => response.text().then(parseCsv))
+])
   .then(showEstates)
   .catch((error) => {
     byId("result-count").textContent = "団地データを表示できませんでした。「データのダウンロード」欄のREADMEリンク先で公開データをご利用ください。";

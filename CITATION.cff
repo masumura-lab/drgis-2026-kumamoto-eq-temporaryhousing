@@ -1,0 +1,26 @@
+# このファイルは metadata.yml から自動生成されます。直接編集しないでください。
+cff-version: 1.2.0
+message: このデータを利用する場合は、以下のとおり引用してください。
+type: dataset
+title: 令和8年熊本地震の建設型応急住宅団地
+abstract: '令和8年熊本地震で整備された建設型応急住宅（いわゆる仮設住宅）の団地について、熊本県と熊本市の公表資料をもとに、所在地・構造・戸数・着手日・入居時期・進捗を整理したデータです。
+
+  県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了25団地・700戸）を収録しています（2026年12月4日時点）。
+
+  団地の位置（45敷地の点）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。'
+authors:
+- family-names: 益邑
+  given-names: 明伸
+  affiliation: 工学院大学
+version: 1.0.0
+date-released: '2026-12-10'
+license: CC-BY-4.0
+keywords:
+- 令和8年熊本地震
+- 応急仮設住宅
+- 建設型応急住宅
+- 災害復興
+- 熊本県
+- GIS
+url: https://masumura-lab.jp/dr_gis/datasets/drgis-2026-kumamoto-eq-temporaryhousing/
+repository-code: https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing

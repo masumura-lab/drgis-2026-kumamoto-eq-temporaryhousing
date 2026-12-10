@@ -6,9 +6,9 @@
   <meta name="description" content="令和8年熊本地震の建設型応急住宅団地を、熊本県・熊本市の公表資料をもとに整理。地図、団地一覧、市町村別・構造別集計を掲載。">
   <title>令和8年熊本地震 建設型応急住宅団地 ダッシュボード</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script defer src="assets/site.js?v=3"></script>
+  <script defer src="assets/site.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
@@ -43,7 +43,7 @@
     <div class="wrap content">
       <section id="downloads" aria-labelledby="downloads-title">
         <h2 id="downloads-title">データのダウンロード</h2>
-        <a class="download-link" href="https://github.com/masumura-lab/R08-Kumamoto-EQ-temporary-housing/blob/main/README.md#%E3%83%87%E3%83%BC%E3%82%BF">CSV・GeoJSONを入手する</a>
+        <a class="download-link" href="https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing/blob/main/README.md#%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">CSV・GeoJSONを入手する</a>
       </section>
 
       <section id="map-section" aria-labelledby="map-title">
@@ -68,7 +68,7 @@
           </table>
         </div>
         <p class="note">入居開始・予定の「～」は複数期の最初と最後を結んだ表記です。完了団地数には1期以上が完成した団地を含みます。</p>
-        <p class="note">参考として、氷川町の自宅敷地内への建設型応急住宅設置を団地一覧CSVに1行掲載しています。初回着手分は5戸で、設置場所は非公表です。<a href="https://www.pref.kumamoto.jp/uploaded/attachment/319072.pdf">県の公表資料</a></p>
+        <p class="note">氷川町の自宅敷地内への建設型応急住宅設置（初回着手分5戸）は、設置場所が非公表のため団地一覧と地図に含めていません。<a href="https://www.pref.kumamoto.jp/uploaded/attachment/319072.pdf">県の公表資料</a></p>
       </section>
 
       <section id="summary" aria-labelledby="summary-title">
@@ -102,7 +102,7 @@
               <li><a href="https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf">熊本県の12月4日付報道資料（PDF）</a></li>
               <li><a href="https://www.city.kumamoto.jp/kiji00372491/3_72491_515011_up_qo230a5x.pdf">熊本市の建設位置図（PDF）</a></li>
               <li><a href="https://www.city.kumamoto.jp/kiji00372764/index.html">熊本市の入居開始・工事完了検査の公表資料</a></li>
-              <li><a href="https://github.com/masumura-lab/R08-Kumamoto-EQ-temporary-housing#集計範囲と表記">集計・表記と座標の詳細（README）</a></li>
+              <li><a href="https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing#集計範囲と表記">集計・表記と座標の詳細（README）</a></li>
             </ul>
           </div>
         </div>
@@ -111,8 +111,8 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>公表資料の照合、データ整理、地図・グラフとページの作成にChatGPTを使用しました。</p>
-      <a href="https://github.com/masumura-lab/R08-Kumamoto-EQ-temporary-housing">GitHubリポジトリ</a>
+      <p>公表資料の照合、データ整理、地図・グラフとページの作成にChatGPT（OpenAI）を、データ形式の整理・ページの改修と定期更新にClaude（Anthropic）を使用しました。</p>
+      <a href="https://github.com/masumura-lab/drgis-2026-kumamoto-eq-temporaryhousing">GitHubリポジトリ</a>
     </div>
   </footer>
   <noscript><p class="wrap">地図と一覧にはJavaScriptが必要です。CSV・GeoJSONは「データのダウンロード」欄のREADMEリンク先からダウンロードできます。</p></noscript>

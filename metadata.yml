@@ -15,8 +15,8 @@ description:
 event: 2026-kumamoto-eq
 regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
 period: "2026-"
-version: 1.0.0
-release_date: "2026-12-10"
+version: 1.1.0
+release_date: "2026-12-11"
 concept_doi: 10.5281/zenodo.25074421
 
 creators:
@@ -43,7 +43,7 @@ sources:
     url: https://maps.gsi.go.jp/
 method: |
   熊本県の報道資料（市町村別集計と団地別の期別進捗）と、各団地の所在地を示す県の個別報道資料、熊本市の公表資料を照合して表に整理した。
-  団地の所在地は、Geolonia 住所データ v2 の地番と突合して一致した地点（地番一致）を採用し、敷地を特定できない場合は地理院地図の町字の代表点、学校・工場の敷地は施設の代表点を用いた。
+  団地の所在地は、Geolonia 住所データ v2 の地番、または地理院地図の住所検索と突合して地番まで一致した地点（地番一致）を採用し、地番まで一致しない場合は地理院地図の住所検索による街区または町字の代表点を用いた。OpenStreetMap など ODbL のデータは使っていない。
   県資料の市町村別の整備・完了の団地数・戸数と、期別明細から計算した値が一致することを確認している。
   公表資料の照合、表の整理、座標の照合の初版作成には ChatGPT（OpenAI）を、アーカイブ形式への移行と定期更新には Claude（Anthropic）を使用し、作成者が確認した。
 accuracy: |
@@ -72,7 +72,7 @@ attributes:
   - {name: prefecture, type: string, description: 都道府県}
   - {name: completion_date, type: date, description: 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄）}
   - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
-  - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
+  - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 街区代表点 / 町字代表点）}
   - {name: coord_note, type: string, description: 座標についての補足}
   - {name: as_of, type: date, description: 集計基準日}
   - {name: coord_source_url, type: url, description: 座標の出典}
@@ -111,7 +111,7 @@ tables:
       - {name: status_note, type: string, description: 施工状況の補足}
       - {name: lat, type: number, description: 緯度（JGD2011、十進度）}
       - {name: lon, type: number, description: 経度（JGD2011、十進度）}
-      - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
+      - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 街区代表点 / 町字代表点）}
       - {name: coord_note, type: string, description: 座標についての補足}
       - {name: as_of, type: date, description: 集計基準日}
       - {name: progress_source_url, type: url, description: 進捗の出典}

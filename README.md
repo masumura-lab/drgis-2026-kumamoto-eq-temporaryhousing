@@ -260,6 +260,6 @@
 
 ## 引用
 
-出典として「災害復興に関するGISデータアーカイブ」データと記載してください。論文等では CITATION.cff（GitHub の「Cite this repository」）または DOI を使ってください。
+出典として「災害復興GISデータアーカイブ」と記載してください。論文等では CITATION.cff（GitHub の「Cite this repository」）または DOI を使ってください。
 
 <!-- drgis:metadata:end -->

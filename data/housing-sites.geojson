@@ -1975,7 +1975,7 @@
         ]
       },
       "properties": {
-        "name": "城南（塚原）仮設団地",
+        "name": "城南（塚原）",
         "site_id": "D45",
         "estate_ids": [
           "D45"
@@ -2024,7 +2024,7 @@
         ]
       },
       "properties": {
-        "name": "城南（舞原）仮設団地",
+        "name": "城南（舞原）",
         "site_id": "D46",
         "estate_ids": [
           "D46"
@@ -2073,7 +2073,7 @@
         ]
       },
       "properties": {
-        "name": "富合（平原）仮設団地",
+        "name": "富合（平原）",
         "site_id": "D47",
         "estate_ids": [
           "D47"

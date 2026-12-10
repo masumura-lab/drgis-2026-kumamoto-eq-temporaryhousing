@@ -100,7 +100,7 @@
 | 対象時期 | 2026- |
 | 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
 | 版 | 1.0.0 |
-| 作成者 | 益邑明伸（東京都立大学） |
+| 作成者 | 益邑明伸（工学院大学） |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 
 ### ファイル

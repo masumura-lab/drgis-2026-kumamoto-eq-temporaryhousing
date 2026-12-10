@@ -1963,6 +1963,153 @@
           }
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "D45",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.747147,
+          32.686489
+        ]
+      },
+      "properties": {
+        "name": "城南（塚原）仮設団地",
+        "site_id": "D45",
+        "estate_ids": [
+          "D45"
+        ],
+        "municipalities": [
+          "熊本市"
+        ],
+        "location_municipality": "熊本市",
+        "address": "熊本市南区城南町塚原81",
+        "units_total": 20,
+        "units_completed": 20,
+        "structures": [
+          "プレハブ"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E5%8D%97%E5%8C%BA%E5%9F%8E%E5%8D%97%E7%94%BA%E5%A1%9A%E5%8E%9F81",
+        "progress_source_url": "https://www.city.kumamoto.jp/kiji00372764/3_72764_517462_up_q5y7cokz.pdf",
+        "map_url": "https://maps.gsi.go.jp/#17/32.686489/130.747147/",
+        "facility": "塚原グラウンド",
+        "allocations": [
+          {
+            "estate_id": "D45",
+            "municipality": "熊本市",
+            "units": 20,
+            "completed_units": 20,
+            "structure": "プレハブ",
+            "floors": null,
+            "initial_start": "2026-08-10",
+            "move_in": "2026-09-19",
+            "address_source_url": "https://www.city.kumamoto.jp/kiji00372491/3_72491_515011_up_qo230a5x.pdf",
+            "additional_address_source_url": "https://www.city.kumamoto.jp/sicho/kiji00372414/index.html",
+            "data_scope": "熊本市資料"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D46",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.74559,
+          32.707062
+        ]
+      },
+      "properties": {
+        "name": "城南（舞原）仮設団地",
+        "site_id": "D46",
+        "estate_ids": [
+          "D46"
+        ],
+        "municipalities": [
+          "熊本市"
+        ],
+        "location_municipality": "熊本市",
+        "address": "熊本市南区城南町舞原251",
+        "units_total": 20,
+        "units_completed": 20,
+        "structures": [
+          "プレハブ"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E7%86%8A%E6%9C%AC%E5%B8%82%E5%8D%97%E5%8C%BA%E5%9F%8E%E5%8D%97%E7%94%BA%E8%88%9E%E5%8E%9F251",
+        "progress_source_url": "https://www.city.kumamoto.jp/kiji00372764/3_72764_517462_up_q5y7cokz.pdf",
+        "map_url": "https://maps.gsi.go.jp/#17/32.707062/130.745590/",
+        "facility": "舞原第2団地隣接地",
+        "allocations": [
+          {
+            "estate_id": "D46",
+            "municipality": "熊本市",
+            "units": 20,
+            "completed_units": 20,
+            "structure": "プレハブ",
+            "floors": null,
+            "initial_start": "2026-08-10",
+            "move_in": "2026-09-19",
+            "address_source_url": "https://www.city.kumamoto.jp/kiji00372491/3_72491_515011_up_qo230a5x.pdf",
+            "additional_address_source_url": "https://www.city.kumamoto.jp/sicho/kiji00372414/index.html",
+            "data_scope": "熊本市資料"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "D47",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.685546,
+          32.706893
+        ]
+      },
+      "properties": {
+        "name": "富合（平原）仮設団地",
+        "site_id": "D47",
+        "estate_ids": [
+          "D47"
+        ],
+        "municipalities": [
+          "熊本市"
+        ],
+        "location_municipality": "熊本市",
+        "address": "熊本市南区富合町平原67-1",
+        "units_total": 10,
+        "units_completed": 10,
+        "structures": [
+          "プレハブ"
+        ],
+        "as_of": "2026-12-04",
+        "coordinate_precision": "地番一致",
+        "coordinate_source_url": "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E7%86%8A%E6%9C%AC%E7%9C%8C/%E7%86%8A%E6%9C%AC%E5%B8%82%E5%8D%97%E5%8C%BA-%E5%9C%B0%E7%95%AA.txt",
+        "progress_source_url": "https://www.city.kumamoto.jp/kiji00372764/3_72764_517462_up_q5y7cokz.pdf",
+        "map_url": "https://maps.gsi.go.jp/#17/32.706893/130.685546/",
+        "facility": "富合屋外運動場",
+        "allocations": [
+          {
+            "estate_id": "D47",
+            "municipality": "熊本市",
+            "units": 10,
+            "completed_units": 10,
+            "structure": "プレハブ",
+            "floors": null,
+            "initial_start": "2026-08-10",
+            "move_in": "2026-09-19",
+            "address_source_url": "https://www.city.kumamoto.jp/kiji00372491/3_72491_515011_up_qo230a5x.pdf",
+            "additional_address_source_url": "https://www.city.kumamoto.jp/sicho/kiji00372414/index.html",
+            "data_scope": "熊本市資料"
+          }
+        ]
+      }
     }
   ]
 }

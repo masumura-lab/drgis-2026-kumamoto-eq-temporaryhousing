@@ -45,6 +45,8 @@ section[id] { scroll-margin-top: 1rem; }
 .content > section + section { border-top: 1px solid var(--line); padding-top: 1.9rem; }
 h2 { margin: 0 0 .85rem; line-height: 1.35; font-size: clamp(1.18rem, 2.5vw, 1.5rem); font-weight: 650; }
 h3 { margin: 0; font-size: 1rem; }
+.download-link { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .38rem .75rem; border: 1px solid var(--accent); border-radius: .38rem; background: var(--accent); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.download-link:hover { border-color: #0757b6; background: #0757b6; }
 .filters { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(12rem, 26rem) auto; gap: .7rem; align-items: end; justify-content: start; }
 .filters label { display: grid; gap: .28rem; font-size: .86rem; font-weight: 700; }
 select, input, button { font: inherit; color: inherit; }

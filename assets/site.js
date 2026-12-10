@@ -228,6 +228,6 @@ fetch("data/housing-sites.geojson")
   })
   .then(showEstates)
   .catch((error) => {
-    byId("result-count").textContent = "団地データを表示できませんでした。地図欄のREADMEリンク先で公開データをご利用ください。";
+    byId("result-count").textContent = "団地データを表示できませんでした。「データのダウンロード」欄のREADMEリンク先で公開データをご利用ください。";
     console.error(error);
   });

@@ -17,7 +17,7 @@
 | [data/phases.csv](data/phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
 
-リリースには、4つをまとめた GeoPackage（`drgis-kumamoto2026-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の点を結合できます。
+リリースには、4つをまとめた GeoPackage（`drgis-2026-kumamoto-eq-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の点を結合できます。
 
 ## 市町村別・構造別グラフ
 
@@ -81,3 +81,174 @@
 ## 作成について
 
 公表資料の照合、表データの整理、座標の照合、GeoJSON・グラフ・READMEの作成にChatGPTを使用しました。
+
+<!-- drgis:metadata:start -->
+<!-- この範囲は metadata.yml から自動生成されます。直接編集せず、metadata.yml を直して `drgis.py meta` を実行してください。 -->
+
+## データの概要
+
+令和8年熊本地震で整備された建設型応急住宅（いわゆる仮設住宅）の団地について、熊本県と熊本市の公表資料をもとに、所在地・構造・戸数・着手日・入居時期・進捗を整理したデータです。
+
+県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了25団地・700戸）を収録しています（2026年12月4日時点）。
+
+団地の位置（45敷地の点）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
+
+| 項目 | 内容 |
+|---|---|
+| 対象災害 | 熊本地震（2026年） |
+| 対象地域 | 八代市、宇土市、宇城市、美里町、甲佐町、氷川町、熊本市 |
+| 対象時期 | 2026- |
+| 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
+| 版 | 1.0.0 |
+| 作成者 | 益邑明伸（東京都立大学） |
+| ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
+
+### ファイル
+
+| ファイル | 内容 | ジオメトリ |
+|---|---|---|
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のレイヤー `sites` / `drgis-2026-kumamoto-eq-temporaryhousing_sites.geojson` | 応急住宅団地の敷地（点） | Point |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `estates` / `drgis-2026-kumamoto-eq-temporaryhousing_estates.csv` | 団地一覧 | 表（CSV） |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `phases` / `drgis-2026-kumamoto-eq-temporaryhousing_phases.csv` | 期別整備一覧 | 表（CSV） |
+| `drgis-2026-kumamoto-eq-temporaryhousing.gpkg` のテーブル `municipality_summary` / `drgis-2026-kumamoto-eq-temporaryhousing_municipality_summary.csv` | 市町村別集計 | 表（CSV） |
+
+## 元のデータ（出典資料）
+
+- 熊本県土木部建築住宅局住宅課「令和8年熊本地震に係る建設型応急住宅の進捗状況」（報道資料、2026年12月4日付ほか各回） https://www.pref.kumamoto.jp/soshiki/117/275490.html
+- 熊本県 2026年12月4日付報道資料（市町村別集計・団地別の期別進捗） https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf
+- 熊本市「応急仮設住宅（建設型）の入居者募集」および建設位置図 https://www.city.kumamoto.jp/kiji00372491/index.html
+- 熊本市 工事完了検査と入居開始の報道資料 https://www.city.kumamoto.jp/kiji00372764/index.html
+- 株式会社Geolonia「Geolonia 住所データ v2」（デジタル庁 アドレス・ベース・レジストリをもとに作成、CC BY 4.0） https://github.com/geolonia/japanese-addresses-v2
+- 国土地理院「地理院地図」住所検索 https://maps.gsi.go.jp/
+
+## データ作成方法
+
+熊本県の報道資料（市町村別集計と団地別の期別進捗）と、各団地の所在地を示す県の個別報道資料、熊本市の公表資料を照合して表に整理した。
+
+団地の所在地は、Geolonia 住所データ v2 の地番と突合して一致した地点（地番一致）を採用し、敷地を特定できない場合は地理院地図の町字の代表点、学校・工場の敷地は施設の代表点を用いた。
+
+県資料の市町村別の整備・完了の団地数・戸数と、期別明細から計算した値が一致することを確認している。
+
+公表資料の照合、表の整理、座標の照合の初版作成には ChatGPT を使用し、作成者が確認した。
+
+### 精度・利用上の注意
+
+座標は敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。coord_precision が「町字代表点」の10か所は敷地を特定できていないため、点が民有地などに落ちる場合がある。
+
+入居開始・予定は県・市の公表値で、日まで分からないものは「2027年1月下旬」のような表現のまま move_in_period に記録した。
+
+熊本市分の完成日は、建物工事完了検査日と区別するため空欄とした。
+
+氷川町の自宅敷地内への建設型応急住宅の設置（初回着手分5戸、2026年9月18日公表）は、設置場所が非公表のため収録していない。
+
+賃貸型応急住宅（みなし仮設）は対象外。
+
+## 属性の定義
+
+### 空間データの属性
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `site_id` | 文字列 | 敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01 |
+| `name` | 文字列 | 団地名（仮称を含む） |
+| `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
+| `location_municipality` | 文字列 | 所在地の市町村 |
+| `address` | 文字列 | 所在地（公表資料による。番地の区切りは半角ハイフン） |
+| `estate_ids` | 文字列 | この敷地にある団地のID（複数はセミコロン区切り）。表 estates と結合できる |
+| `municipalities` | 文字列 | 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り） |
+| `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
+| `units` | 整数 | 整備戸数（敷地内の全団地の合計）（単位：戸） |
+| `units_completed` | 整数 | 完了戸数（完成した期の戸数の合計）（単位：戸） |
+| `structure` | 文字列 | 構造（木造 / 軽量鉄骨造 / ムービングハウス / プレハブ。複数はセミコロン区切り） |
+| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
+| `coord_note` | 文字列 | 座標についての補足 |
+| `as_of` | 日付 | 集計基準日 |
+| `coord_source_url` | URL | 座標の出典 |
+| `map_url` | URL | 地理院地図で位置を表示するURL |
+
+### 表「団地一覧」（`estates`）の列
+
+1行が1団地。同じ敷地に複数市町分がある場合は県の集計に従い市町ごとに別の行とする
+
+行を一意に識別する列：`estate_id`
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `estate_id` | 文字列 | 団地ID（この一覧での照合用） |
+| `municipality` | 文字列 | 集計上の市町村 |
+| `name` | 文字列 | 団地名（仮称を含む） |
+| `scope` | 文字列 | 集計区分（県集計対象 / 熊本市資料） |
+| `site_id` | 文字列 | 敷地ID。sites と結合できる |
+| `location_municipality` | 文字列 | 所在地の市町村 |
+| `address` | 文字列 | 所在地 |
+| `facility` | 文字列 | 敷地となった施設（熊本市分のみ） |
+| `units` | 整数 | 整備戸数（単位：戸） |
+| `units_completed` | 整数 | 完了戸数（完成した期の戸数の合計）（単位：戸） |
+| `n_phases` | 整数 | 整備期の数 |
+| `structure` | 文字列 | 構造（複数はセミコロン区切り） |
+| `floors` | 文字列 | 階数（複数はセミコロン区切り。熊本市分は空欄） |
+| `start_date` | 日付 | 初回着手日 |
+| `move_in_text` | 文字列 | 入居開始・予定（表示用。複数期は最初と最後を「～」で結ぶ。日付は phases を参照） |
+| `status` | 文字列 | 施工状況（全期完成 / 一部完成 / 整備中。工程は phases を参照） |
+| `status_note` | 文字列 | 施工状況の補足 |
+| `lat` | 数値 | 緯度（JGD2011 |
+| `lon` | 数値 | 経度（JGD2011 |
+| `coord_precision` | 文字列 | 座標の精度（地番一致 / 町字代表点 / 施設代表点） |
+| `coord_note` | 文字列 | 座標についての補足 |
+| `as_of` | 日付 | 集計基準日 |
+| `progress_source_url` | URL | 進捗の出典 |
+| `address_source_url` | URL | 所在地の出典 |
+| `address_source_url_2` | URL | 所在地の補足資料 |
+| `coord_source_url` | URL | 座標の出典 |
+| `map_url` | URL | 地理院地図で位置を表示するURL |
+
+### 表「期別整備一覧」（`phases`）の列
+
+1行が1団地の1整備期。単一の整備区分は「一括」
+
+行を一意に識別する列：`estate_id`、`phase`
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `estate_id` | 文字列 | 団地ID |
+| `municipality` | 文字列 | 集計上の市町村 |
+| `name` | 文字列 | 団地名 |
+| `phase` | 文字列 | 整備期（一括 / 第1期 / 第2期 …） |
+| `units` | 整数 | 整備戸数（単位：戸） |
+| `units_completed` | 整数 | 完了戸数（単位：戸） |
+| `structure` | 文字列 | 構造 |
+| `floors` | 文字列 | 階数（複数はセミコロン区切り） |
+| `start_date` | 日付 | 着手日 |
+| `move_in_date` | 日付 | 入居開始日・予定日（日まで公表されている場合） |
+| `move_in_period` | 文字列 | 入居予定時期（日まで公表されていない場合。例：2027年1月下旬） |
+| `move_in_type` | 文字列 | 入居欄の区分（入居開始 / 予定 / 基準日以前の記載日） |
+| `completion_date` | 日付 | 完成日 |
+| `stage` | 文字列 | 施工状況（完成 / 本体工事 / 内装工事 / 外構工事 / 基礎工事 / 整地工事 / 地盤改良工事） |
+| `stage_note` | 文字列 | 施工状況の補足 |
+| `as_of` | 日付 | 集計基準日 |
+| `progress_source_url` | URL | 進捗の出典 |
+
+### 表「市町村別集計」（`municipality_summary`）の列
+
+行を一意に識別する列：`municipality`
+
+| 列名 | 型 | 説明 |
+|---|---|---|
+| `municipality` | 文字列 | 市町村または集計行の名前 |
+| `row_type` | 文字列 | 行の種類（municipality / subtotal_pref / city_source / total） |
+| `estates` | 整数 | 整備団地数 |
+| `units` | 整数 | 整備戸数（単位：戸） |
+| `estates_completed` | 整数 | 完了団地数（1期以上が完成した団地） |
+| `units_completed` | 整数 | 完了戸数（単位：戸） |
+| `as_of` | 日付 | 集計基準日 |
+| `check_note` | 文字列 | 県公表値との照合結果 |
+
+## 関連情報
+
+- 地図：[令和8年熊本地震の建設型応急住宅団地（ダッシュボード）](https://masumura-lab.github.io/R08-Kumamoto-EQ-temporary-housing/)
+
+## 引用
+
+出典として「災害復興に関するGISデータアーカイブ」データと記載してください。論文等では CITATION.cff（GitHub の「Cite this repository」）または DOI を使ってください。
+
+<!-- drgis:metadata:end -->

@@ -1,7 +1,7 @@
 # 災害復興GISデータアーカイブ データセットのメタデータ
 # このファイルから、サイトの個別ページ・CITATION.cff・.zenodo.json が自動生成されます。
 
-id: drgis-kumamoto2026-temporaryhousing
+id: drgis-2026-kumamoto-eq-temporaryhousing
 title:
   ja: 令和8年熊本地震の建設型応急住宅団地
   en: Construction-type emergency temporary housing estates after the 2026 Kumamoto Earthquake
@@ -12,7 +12,7 @@ description:
     団地の位置（45敷地の点）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
   en: |
     Locations and progress of construction-type emergency temporary housing estates built after the 2026 Kumamoto Earthquake, compiled from releases by Kumamoto Prefecture and Kumamoto City (47 estates, 1,372 units as of 4 December 2026). Updated as construction progresses.
-event: kumamoto2026
+event: 2026-kumamoto-eq
 regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
 period: "2026-"
 version: 1.0.0

@@ -57,21 +57,21 @@ crs: 6668                       # JGD2011（地理座標）
 files:
   - id: housing_sites_points
     path: data/housing-sites.geojson
-    title: 応急住宅団地の敷地（点）
+    title: 敷地の位置
     geometry_type: Point
 
 attributes:
-  - {name: site_id, type: string, description: 敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01, S02）}
-  - {name: name, type: string, description: 団地名（仮称を含む）}
+  - {name: site_id, type: string, description: "敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01、S02）"}
+  - {name: name, type: string, description: 敷地名（団地名。仮称を含む）}
   - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
   - {name: location_municipality, type: string, description: 所在地の市町村}
   - {name: address, type: string, description: 所在地（公表資料による。番地の区切りは半角ハイフン）}
-  - {name: estate_ids, type: string, description: この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）と結合できる}
-  - {name: municipalities, type: string, description: 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り）}
-  - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
-  - {name: units, type: integer, description: 整備戸数（敷地内の全団地の合計）, unit: 戸}
-  - {name: units_completed, type: integer, description: 完了戸数（完成した期の戸数の合計）, unit: 戸}
-  - {name: structure, type: string, description: 構造（木造 / 軽量鉄骨造 / ムービングハウス / プレハブ。複数はセミコロン区切り）}
+  - {name: estate_ids, type: string, description: この敷地にある団地のID（複数はセミコロン区切り）。housing-sites.csv（団地一覧）の estate_id と結合すると、戸数・構造・進捗が得られる}
+  - {name: event, type: string, description: 災害コード（アーカイブ共通。2026-kumamoto-eq）}
+  - {name: disaster_name, type: string, description: 災害名}
+  - {name: prefecture, type: string, description: 都道府県}
+  - {name: completion_date, type: date, description: 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄）}
+  - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
   - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
   - {name: coord_note, type: string, description: 座標についての補足}
   - {name: as_of, type: date, description: 集計基準日}
@@ -88,10 +88,13 @@ tables:
     lon_column: lon
     columns:
       - {name: estate_id, type: string, description: 団地ID（この一覧での照合用）}
+      - {name: event, type: string, description: 災害コード（アーカイブ共通。2026-kumamoto-eq）}
+      - {name: disaster_name, type: string, description: 災害名}
+      - {name: prefecture, type: string, description: 都道府県}
       - {name: municipality, type: string, description: 集計上の市町村}
       - {name: name, type: string, description: 団地名（仮称を含む）}
       - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
-      - {name: site_id, type: string, description: 敷地ID。housing-sites.geojson と結合できる}
+      - {name: site_id, type: string, description: 敷地ID。housing-sites.geojson（敷地の位置）と結合できる}
       - {name: location_municipality, type: string, description: 所在地の市町村}
       - {name: address, type: string, description: 所在地}
       - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
@@ -102,10 +105,12 @@ tables:
       - {name: floors, type: string, description: 階数（複数はセミコロン区切り。熊本市分は空欄）}
       - {name: start_date, type: date, description: 初回着手日}
       - {name: move_in_text, type: string, description: 入居開始・予定（表示用。複数期は最初と最後を「～」で結ぶ。日付は phases を参照）}
+      - {name: completion_date, type: date, description: 完成日（全期完成した団地の最後の期の完成日。未完成・熊本市分は空欄）}
+      - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
       - {name: status, type: string, description: 施工状況（全期完成 / 一部完成 / 整備中。工程は phases を参照）}
       - {name: status_note, type: string, description: 施工状況の補足}
-      - {name: lat, type: number, description: 緯度（JGD2011, 十進度）}
-      - {name: lon, type: number, description: 経度（JGD2011, 十進度）}
+      - {name: lat, type: number, description: 緯度（JGD2011、十進度）}
+      - {name: lon, type: number, description: 経度（JGD2011、十進度）}
       - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
       - {name: coord_note, type: string, description: 座標についての補足}
       - {name: as_of, type: date, description: 集計基準日}
@@ -121,6 +126,9 @@ tables:
     key: [estate_id, phase]
     columns:
       - {name: estate_id, type: string, description: 団地ID}
+      - {name: event, type: string, description: 災害コード（アーカイブ共通。2026-kumamoto-eq）}
+      - {name: disaster_name, type: string, description: 災害名}
+      - {name: prefecture, type: string, description: 都道府県}
       - {name: municipality, type: string, description: 集計上の市町村}
       - {name: name, type: string, description: 団地名}
       - {name: phase, type: string, description: 整備期（一括 / 第1期 / 第2期 …）}
@@ -132,7 +140,8 @@ tables:
       - {name: move_in_date, type: date, description: 入居開始日・予定日（日まで公表されている場合）}
       - {name: move_in_period, type: string, description: 入居予定時期（日まで公表されていない場合。例：2027年1月下旬）}
       - {name: move_in_type, type: string, description: 入居欄の区分（入居開始 / 予定 / 基準日以前の記載日）}
-      - {name: completion_date, type: date, description: 完成日}
+      - {name: completion_date, type: date, description: 完成日（熊本市分は空欄）}
+      - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
       - {name: stage, type: string, description: 施工状況（完成 / 本体工事 / 内装工事 / 外構工事 / 基礎工事 / 整地工事 / 地盤改良工事）}
       - {name: stage_note, type: string, description: 施工状況の補足}
       - {name: as_of, type: date, description: 集計基準日}

@@ -7,3 +7,5 @@
 - 敷地の点データ（housing-sites.geojson）の配列属性を、セミコロン区切りの文字列に変更。座標系を JGD2011（EPSG:6668）と明記
 - 入居開始・予定を、日付（move_in_date）と時期の表現（move_in_period）に分割。施工状況を値と補足に分割
 - 氷川町の自宅敷地内への建設型応急住宅設置（設置場所非公表）の参考行を団地一覧から除き、metadata.yml の注記に移動
+- 仮設住宅データの共通列として event・disaster_name・prefecture・completion_date・provision_end（供与終了時期、現在は空欄）を団地一覧・期別整備一覧・敷地の位置に追加
+- 敷地の位置（housing-sites.geojson）の属性を位置に関する列に絞り、戸数・構造・集計区分などは団地一覧との結合で得る形に変更

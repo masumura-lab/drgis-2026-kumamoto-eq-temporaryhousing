@@ -1,17 +1,23 @@
 # 令和8年熊本地震の建設型応急住宅団地
 
-熊本県の**2026年12月4日現在**の発表と熊本市の公表資料をもとに、建設型応急住宅を整理したデータです。県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、掲載合計は**47団地・1,372戸**です。うち完了は25団地・700戸です。団地IDと敷地IDはこの一覧での照合用です。
+[災害復興GISデータアーカイブ](https://masumura-lab.jp/dr_gis/) のデータセットです。熊本県の**2026年12月4日現在**の発表と熊本市の公表資料をもとに、建設型応急住宅を整理しています。県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、掲載合計は**47団地・1,372戸**です。うち完了は25団地・700戸です。整備は進行中のため、県の公表にあわせて更新します。
 
-## データ
+- 最新版のダウンロード：[Releases](../../releases/latest)
+- ダッシュボード（地図・一覧）：https://masumura-lab.github.io/R08-Kumamoto-EQ-temporary-housing/
+- ライセンス：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+- 引用：このリポジトリの「Cite this repository」または Zenodo の DOI を使ってください
+- 列の説明：[metadata.yml](metadata.yml)
+
+## ファイル
 
 | ファイル | 内容 |
 | --- | --- |
-| [団地一覧（CSV）](data/housing-sites.csv) | 47団地（県公表44団地、熊本市3団地）と氷川町の自宅敷地内への建設型応急住宅設置の参考1行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
-| [期別整備一覧（CSV）](data/construction-phases.csv) | 47団地の整備内訳59行。単一の整備区分は「一括」と表示 |
-| [市町村別集計（CSV）](data/municipality-summary.csv) | 県公表分の小計、熊本市分、掲載合計の整備団地数・戸数および完了団地数・戸数 |
-| [敷地マップ（GeoJSON）](data/housing-sites.geojson) | 45敷地の点データ。複数市町分のある敷地は1点にまとめ、`allocations` に市町別の戸数と団地IDを収録。自宅敷地内への建設型応急住宅設置は含みません。 |
+| [data/sites.geojson](data/sites.geojson) | 45敷地の点（JGD2011）。複数市町分のある敷地は1点にまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
+| [data/estates.csv](data/estates.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
+| [data/phases.csv](data/phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
+| [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
 
-CSVはUTF-8です。日まで分かる日付は `YYYY-MM-DD` で記録しています。団地一覧と期別整備一覧は団地IDで結合できます。GeoJSONの座標順は経度・緯度です。
+リリースには、4つをまとめた GeoPackage（`drgis-kumamoto2026-temporaryhousing.gpkg`）、WGS84 の GeoJSON、Excel でも開ける BOM 付き UTF-8 の CSV を添付します。リポジトリ内の CSV は UTF-8（BOM なし）です。日まで分かる日付は `YYYY-MM-DD`、日まで分からない入居予定は `move_in_period` に「2027年1月下旬」のように記録しています。`estate_id` で団地一覧と期別整備一覧を、`site_id` で団地一覧と敷地の点を結合できます。
 
 ## 市町村別・構造別グラフ
 
@@ -27,8 +33,8 @@ CSVはUTF-8です。日まで分かる日付は `YYYY-MM-DD` で記録してい�
 - **博物館ネットワークセンター（S02）**　同一敷地に宇城市分42戸、氷川町分32戸。県の集計に従い2行で計上。 [熊本県の11月16日付報道資料](https://www.pref.kumamoto.jp/uploaded/attachment/322547.pdf#page=1)
 - **敷地数**　同じ敷地IDを1か所として数えると、県公表分は44団地・42敷地、熊本市分を含む掲載分は47団地・45敷地です。
 - **構造・階数・団地名**　県資料ではW＝木造、S＝軽量鉄骨造、MH＝ムービングハウス、1F＝1階建て、2F＝2階建てです。団地名には仮称を含みます。
-- **入居開始・予定**　県または熊本市が公表した開始日・予定時期です。団地一覧の「～」は、複数期の最初と最後の入居開始日・予定時期を結んだものです。月の上旬・中旬・下旬は県資料の表現によります。
-- **自宅敷地内への建設型応急住宅設置**　氷川町分を参考として1行にまとめています。戸数は9月18日発表の初回着手分5戸。設置場所は県が非公表。 [熊本県の9月18日付報道資料](https://www.pref.kumamoto.jp/uploaded/attachment/319072.pdf) 個別の場所は非公表のため、CSVの座標は空欄で、GeoJSONの点データには含めていません。
+- **入居開始・予定**　県または熊本市が公表した開始日・予定時期です。団地一覧の `move_in_text` の「～」は、複数期の最初と最後の入居開始日・予定時期を結んだものです。月の上旬・中旬・下旬は県資料の表現によります。
+- **自宅敷地内への建設型応急住宅設置**　氷川町分（9月18日発表の初回着手分5戸）は設置場所が県の非公表のため、このデータには収録していません。 [熊本県の9月18日付報道資料](https://www.pref.kumamoto.jp/uploaded/attachment/319072.pdf)
 
 ### 熊本県公表の市町村別集計
 
@@ -67,10 +73,10 @@ CSVはUTF-8です。日まで分かる日付は `YYYY-MM-DD` で記録してい�
 
 ## 座標の読み方と出典
 
-- 緯度・経度は世界測地系の十進度です。地番一致は住所データ上の地点、施設代表点は公表資料と地図で照合した施設の目安です。町字代表点は敷地を特定できない場合の目安です。同じ敷地IDには同じ座標を使用しています。 [地理院地図の説明](https://maps.gsi.go.jp/help/howtouse.html)
+- 緯度・経度は JGD2011（EPSG:6668）の十進度です。地番一致は住所データ上の地点、施設代表点は公表資料と地図で照合した施設の目安です。町字代表点は敷地を特定できない場合の目安です。同じ敷地IDには同じ座標を使用しています。 [地理院地図の説明](https://maps.gsi.go.jp/help/howtouse.html)
 - 地番座標は、デジタル庁の[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)をもとに株式会社Geoloniaが作成した[Geolonia 住所データ v2](https://github.com/geolonia/japanese-addresses-v2)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を公表住所と突合し、小数第6位に丸めています。小字を補って地番が一意に一致した場合は明記しています。熊本市の城南（塚原）と城南（舞原）は地理院地図の地番一致地点、富合（平原）はGeoloniaとの地番一致地点を採用しています。
 - 町字座標は[地理院地図](https://maps.gsi.go.jp/)（国土地理院）の住所検索結果を加工しています。公開CSVとGeoJSONでは、がめさん公園内・やまびこ公園内・乙女に町字代表点を使用しています。 [住所・座標の確認方法](https://maps.gsi.go.jp/help/intro/kinolist/2-jusho.html)・[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)
-- 学校敷地の代表点は [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、工場敷地の代表点は [GeoNames](https://www.geonames.org/11191737/) に由来し、いずれもMapcartaを参照しています。各地点の出典はCSVの「座標出典 URL」とGeoJSONの `coordinate_source_url` を参照してください。
+- 学校敷地の代表点は [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)、工場敷地の代表点は [GeoNames](https://www.geonames.org/11191737/) に由来し、いずれもMapcartaを参照しています。各地点の出典は `coord_source_url` を参照してください。
 
 ## 作成について
 

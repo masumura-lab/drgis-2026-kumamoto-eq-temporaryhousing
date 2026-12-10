@@ -1,0 +1,159 @@
+# 災害復興GISデータアーカイブ データセットのメタデータ
+# このファイルから、サイトの個別ページ・CITATION.cff・.zenodo.json が自動生成されます。
+
+id: drgis-kumamoto2026-temporaryhousing
+title:
+  ja: 令和8年熊本地震の建設型応急住宅団地
+  en: Construction-type emergency temporary housing estates after the 2026 Kumamoto Earthquake
+description:
+  ja: |
+    令和8年熊本地震で整備された建設型応急住宅（いわゆる仮設住宅）の団地について、熊本県と熊本市の公表資料をもとに、所在地・構造・戸数・着手日・入居時期・進捗を整理したデータです。
+    県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了25団地・700戸）を収録しています（2026年12月4日時点）。
+    団地の位置（45敷地の点）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
+  en: |
+    Locations and progress of construction-type emergency temporary housing estates built after the 2026 Kumamoto Earthquake, compiled from releases by Kumamoto Prefecture and Kumamoto City (47 estates, 1,372 units as of 4 December 2026). Updated as construction progresses.
+event: kumamoto2026
+regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
+period: "2026-"
+version: 1.0.0
+release_date: "2026-12-10"     # TODO: 実際の初回リリース日
+concept_doi: null
+
+creators:
+  - family_name: 益邑
+    given_name: 明伸
+    affiliation: 東京都立大学
+contributors: []
+
+license: CC-BY-4.0
+citation_text: 「災害復興に関するGISデータアーカイブ」データ
+
+sources:
+  - text: 熊本県土木部建築住宅局住宅課「令和8年熊本地震に係る建設型応急住宅の進捗状況」（報道資料、2026年12月4日付ほか各回）
+    url: https://www.pref.kumamoto.jp/soshiki/117/275490.html
+  - text: 熊本県 2026年12月4日付報道資料（市町村別集計・団地別の期別進捗）
+    url: https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf
+  - text: 熊本市「応急仮設住宅（建設型）の入居者募集」および建設位置図
+    url: https://www.city.kumamoto.jp/kiji00372491/index.html
+  - text: 熊本市 工事完了検査と入居開始の報道資料
+    url: https://www.city.kumamoto.jp/kiji00372764/index.html
+  - text: 株式会社Geolonia「Geolonia 住所データ v2」（デジタル庁 アドレス・ベース・レジストリをもとに作成、CC BY 4.0）
+    url: https://github.com/geolonia/japanese-addresses-v2
+  - text: 国土地理院「地理院地図」住所検索
+    url: https://maps.gsi.go.jp/
+method: |
+  熊本県の報道資料（市町村別集計と団地別の期別進捗）と、各団地の所在地を示す県の個別報道資料、熊本市の公表資料を照合して表に整理した。
+  団地の所在地は、Geolonia 住所データ v2 の地番と突合して一致した地点（地番一致）を採用し、敷地を特定できない場合は地理院地図の町字の代表点、学校・工場の敷地は施設の代表点を用いた。
+  県資料の市町村別の整備・完了の団地数・戸数と、期別明細から計算した値が一致することを確認している。
+  公表資料の照合、表の整理、座標の照合の初版作成には ChatGPT を使用し、作成者が確認した。
+accuracy: |
+  座標は敷地の代表点であり、敷地の範囲や住戸の位置を示すものではない。coord_precision が「町字代表点」の10か所は敷地を特定できていないため、点が民有地などに落ちる場合がある。
+  入居開始・予定は県・市の公表値で、日まで分からないものは「2027年1月下旬」のような表現のまま move_in_period に記録した。
+  熊本市分の完成日は、建物工事完了検査日と区別するため空欄とした。
+  氷川町の自宅敷地内への建設型応急住宅の設置（初回着手分5戸、2026年9月18日公表）は、設置場所が非公表のため収録していない。
+  賃貸型応急住宅（みなし仮設）は対象外。
+crs: 6668                       # JGD2011（地理座標）
+
+files:
+  - id: sites
+    path: data/sites.geojson
+    title: 応急住宅団地の敷地（点）
+    geometry_type: Point
+
+attributes:
+  - {name: site_id, type: string, description: 敷地ID。同じ敷地に複数市町分の団地がある場合は S で始まる（S01, S02）}
+  - {name: name, type: string, description: 団地名（仮称を含む）}
+  - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
+  - {name: location_municipality, type: string, description: 所在地の市町村}
+  - {name: address, type: string, description: 所在地（公表資料による。番地の区切りは半角ハイフン）}
+  - {name: estate_ids, type: string, description: この敷地にある団地のID（複数はセミコロン区切り）。表 estates と結合できる}
+  - {name: municipalities, type: string, description: 各団地の集計上の市町村（estate_ids と同じ順、セミコロン区切り）}
+  - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
+  - {name: units, type: integer, description: 整備戸数（敷地内の全団地の合計）, unit: 戸}
+  - {name: units_completed, type: integer, description: 完了戸数（完成した期の戸数の合計）, unit: 戸}
+  - {name: structure, type: string, description: 構造（木造 / 軽量鉄骨造 / ムービングハウス / プレハブ。複数はセミコロン区切り）}
+  - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
+  - {name: coord_note, type: string, description: 座標についての補足}
+  - {name: as_of, type: date, description: 集計基準日}
+  - {name: coord_source_url, type: url, description: 座標の出典}
+  - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
+
+tables:
+  - id: estates
+    path: data/estates.csv
+    title: 団地一覧
+    description: 1行が1団地。同じ敷地に複数市町分がある場合は県の集計に従い市町ごとに別の行とする
+    key: [estate_id]
+    lat_column: lat
+    lon_column: lon
+    columns:
+      - {name: estate_id, type: string, description: 団地ID（この一覧での照合用）}
+      - {name: municipality, type: string, description: 集計上の市町村}
+      - {name: name, type: string, description: 団地名（仮称を含む）}
+      - {name: scope, type: string, description: 集計区分（県集計対象 / 熊本市資料）}
+      - {name: site_id, type: string, description: 敷地ID。sites と結合できる}
+      - {name: location_municipality, type: string, description: 所在地の市町村}
+      - {name: address, type: string, description: 所在地}
+      - {name: facility, type: string, description: 敷地となった施設（熊本市分のみ）}
+      - {name: units, type: integer, description: 整備戸数, unit: 戸}
+      - {name: units_completed, type: integer, description: 完了戸数（完成した期の戸数の合計）, unit: 戸}
+      - {name: n_phases, type: integer, description: 整備期の数}
+      - {name: structure, type: string, description: 構造（複数はセミコロン区切り）}
+      - {name: floors, type: string, description: 階数（複数はセミコロン区切り。熊本市分は空欄）}
+      - {name: start_date, type: date, description: 初回着手日}
+      - {name: move_in_text, type: string, description: 入居開始・予定（表示用。複数期は最初と最後を「～」で結ぶ。日付は phases を参照）}
+      - {name: status, type: string, description: 施工状況（全期完成 / 一部完成 / 整備中。工程は phases を参照）}
+      - {name: status_note, type: string, description: 施工状況の補足}
+      - {name: lat, type: number, description: 緯度（JGD2011, 十進度）}
+      - {name: lon, type: number, description: 経度（JGD2011, 十進度）}
+      - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 町字代表点 / 施設代表点）}
+      - {name: coord_note, type: string, description: 座標についての補足}
+      - {name: as_of, type: date, description: 集計基準日}
+      - {name: progress_source_url, type: url, description: 進捗の出典}
+      - {name: address_source_url, type: url, description: 所在地の出典}
+      - {name: address_source_url_2, type: url, description: 所在地の補足資料}
+      - {name: coord_source_url, type: url, description: 座標の出典}
+      - {name: map_url, type: url, description: 地理院地図で位置を表示するURL}
+  - id: phases
+    path: data/phases.csv
+    title: 期別整備一覧
+    description: 1行が1団地の1整備期。単一の整備区分は「一括」
+    key: [estate_id, phase]
+    columns:
+      - {name: estate_id, type: string, description: 団地ID}
+      - {name: municipality, type: string, description: 集計上の市町村}
+      - {name: name, type: string, description: 団地名}
+      - {name: phase, type: string, description: 整備期（一括 / 第1期 / 第2期 …）}
+      - {name: units, type: integer, description: 整備戸数, unit: 戸}
+      - {name: units_completed, type: integer, description: 完了戸数, unit: 戸}
+      - {name: structure, type: string, description: 構造}
+      - {name: floors, type: string, description: 階数（複数はセミコロン区切り）}
+      - {name: start_date, type: date, description: 着手日}
+      - {name: move_in_date, type: date, description: 入居開始日・予定日（日まで公表されている場合）}
+      - {name: move_in_period, type: string, description: 入居予定時期（日まで公表されていない場合。例：2027年1月下旬）}
+      - {name: move_in_type, type: string, description: 入居欄の区分（入居開始 / 予定 / 基準日以前の記載日）}
+      - {name: completion_date, type: date, description: 完成日}
+      - {name: stage, type: string, description: 施工状況（完成 / 本体工事 / 内装工事 / 外構工事 / 基礎工事 / 整地工事 / 地盤改良工事）}
+      - {name: stage_note, type: string, description: 施工状況の補足}
+      - {name: as_of, type: date, description: 集計基準日}
+      - {name: progress_source_url, type: url, description: 進捗の出典}
+  - id: municipality_summary
+    path: data/municipality-summary.csv
+    title: 市町村別集計
+    key: [municipality]
+    columns:
+      - {name: municipality, type: string, description: 市町村または集計行の名前}
+      - {name: row_type, type: string, description: 行の種類（municipality / subtotal_pref / city_source / total）}
+      - {name: estates, type: integer, description: 整備団地数}
+      - {name: units, type: integer, description: 整備戸数, unit: 戸}
+      - {name: estates_completed, type: integer, description: 完了団地数（1期以上が完成した団地）}
+      - {name: units_completed, type: integer, description: 完了戸数, unit: 戸}
+      - {name: as_of, type: date, description: 集計基準日}
+      - {name: check_note, type: string, description: 県公表値との照合結果}
+
+extra_assets: []
+related_maps:
+  - title: 令和8年熊本地震の建設型応急住宅団地（ダッシュボード）
+    url: https://masumura-lab.github.io/R08-Kumamoto-EQ-temporary-housing/
+related_publications: []
+keywords: [令和8年熊本地震, 応急仮設住宅, 建設型応急住宅, 災害復興, 熊本県, GIS]

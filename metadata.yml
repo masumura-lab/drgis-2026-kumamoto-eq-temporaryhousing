@@ -43,8 +43,8 @@ sources:
     url: https://www.pref.kumamoto.jp/uploaded/attachment/319072.pdf
   - text: 八代市「第65回 八代市災害対策本部会議資料」（2026年12月4日）
     url: https://www.city.yatsushiro.lg.jp/kiji00327291/3_27291_163257_up_pm8ttl2x.pdf
-  - text: RKK熊本放送「自宅敷地内での『庭先仮設』相談300件超 設置は24戸だけ」（2026年12月9日）
-    url: https://news.yahoo.co.jp/articles/1f361ab561404b0bc1c69184b5b56e4bf2e5f149
+  - text: RKK熊本放送（TBS NEWS DIG）「自宅敷地内での『庭先仮設』相談300件超 設置は24戸だけ」（2026年12月9日）
+    url: https://newsdig.tbs.co.jp/articles/rkk/3146231
   - text: 株式会社Geolonia「Geolonia 住所データ v2」（デジタル庁 アドレス・ベース・レジストリをもとに作成、CC BY 4.0）
     url: https://github.com/geolonia/japanese-addresses-v2
   - text: 国土地理院「地理院地図」住所検索

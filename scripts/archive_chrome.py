@@ -1,7 +1,13 @@
-"""さくら配信用に、ダッシュボードへアーカイブサイトのヘッダー・フッター・ファビコンを付ける。
+"""さくら配信用に、ダッシュボードをアーカイブサイトの1ページにする。
 
 使い方: python scripts/archive_chrome.py out/index.html [サイトのURL]
-サイトのURLを渡すと、その dashboards.html のヘッダーからナビを読み取って同じ並びにする。
+
+サイトのURLを渡すと、サイトの dashboards.html を読み、
+- ヘッダー（#quarto-header）とフッター（footer.footer）をそのまま写す
+- サイトの Bootstrap/Quarto の CSS とナビ・検索の JS を読み込む
+ので、見た目（フォント・ヘッダー）と動き（スマートフォンのメニュー・サイト内検索）がサイトと一致する。
+サイトを読めないときは、簡易のヘッダー・フッター（assets/archive-chrome.css）を付ける。
+
 ダッシュボードは <サイト>/dashboards/<名前>/ に置くので、サイトへのリンクは ../../ からの相対パスにする
 （試験版 /dr_gis_test/ と本番 /dr_gis/ のどちらでもそのまま動く）。
 """
@@ -9,10 +15,11 @@ import re
 import sys
 import urllib.request
 from html import escape
-from html.parser import HTMLParser
 
-SITE = "../../"
-# サイトのナビ（左・右）。転送時にサイトの dashboards.html から読み取り、取れなければこの既定値を使う。
+import os
+SITE = os.environ.get("ARCHIVE_SITE_BASE", "../../")  # 試験用に上書きできる
+CURRENT = "dashboards.html"
+# サイトを読めないときの簡易ナビ
 NAV_LEFT = [
     ("about.html", "このサイトについて"),
     ("dashboards.html", "ダッシュボード"),
@@ -20,66 +27,52 @@ NAV_LEFT = [
     ("links/index.html", "他機関のデータ"),
     ("maps.html", "地図"),
 ]
-NAV_RIGHT = [
-    ("terms.html", "利用条件"),
-    ("en/index.html", "English"),
-]
-CURRENT = "dashboards.html"
+NAV_RIGHT = [("terms.html", "利用条件"), ("en/index.html", "English")]
+
+# サイトの <head> から写すもの（quarto.js などページ本文向けのものは写さない）
+HEAD_KEEP = (
+    "quarto-nav/", "headroom", "clipboard", "quarto-search/", "bootstrap/",
+    'name="quarto:offset"', 'rel="icon"',
+)
 
 
-class _NavParser(HTMLParser):
-    """Quarto のヘッダー（#quarto-header）から、ul.navbar-nav ごとのリンクを取り出す。"""
-
-    def __init__(self):
-        super().__init__()
-        self.in_header = False
-        self.groups = []  # [(is_right, [(href, label)])]
-        self.href = None
-        self.text = []
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if tag == "header" and a.get("id") == "quarto-header":
-            self.in_header = True
-        if not self.in_header:
-            return
-        cls = a.get("class") or ""
-        if tag == "ul" and "navbar-nav" in cls:
-            self.groups.append(("ms-auto" in cls, []))
-        elif tag == "a" and "nav-link" in cls and self.groups:
-            self.href, self.text = a.get("href"), []
-
-    def handle_data(self, data):
-        if self.href is not None:
-            self.text.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "header":
-            self.in_header = False
-        if tag == "a" and self.href is not None:
-            label = "".join(self.text).strip()
-            href = self.href[2:] if self.href.startswith("./") else self.href
-            if label and not href.startswith(("http:", "https:", "#")):
-                self.groups[-1][1].append((href, label))
-            self.href = None
-
-
-def fetch_nav(site_url):
-    """サイトのナビを読み取る。失敗したら None。"""
+def fetch(site_url):
     try:
         with urllib.request.urlopen(site_url.rstrip("/") + "/dashboards.html", timeout=30) as r:
-            html = r.read().decode("utf-8")
+            return r.read().decode("utf-8")
     except Exception as e:  # noqa: BLE001
-        print(f"::warning::サイトのナビを読み取れませんでした（{e}）。既定のナビを使います。")
+        print(f"::warning::サイトを読み取れませんでした（{e}）。簡易のヘッダーを使います。")
         return None
-    p = _NavParser()
-    p.feed(html)
-    left = [x for right, items in p.groups if not right for x in items]
-    right = [x for r_, items in p.groups if r_ for x in items]
-    if not left:
-        print("::warning::サイトのナビが見つかりませんでした。既定のナビを使います。")
+
+
+def relink(html):
+    """サイトのページ（サイト直下）からの相対パスを、dashboards/<名前>/ からのパスに直す。"""
+    html = re.sub(r'(href|src|content)="\./', rf'\1="{SITE}', html)
+    html = re.sub(r'(href|src)="(?!https?:|#|/|\.\./|mailto:)', rf'\1="{SITE}', html)
+    return html
+
+
+def from_site(page):
+    head = re.search(r"<head>(.*?)</head>", page, re.S)
+    header = re.search(r'<header id="quarto-header".*?</header>', page, re.S)
+    footer = re.search(r'<footer class="footer">.*?</footer>', page, re.S)
+    body = re.search(r'<body class="([^"]*)"', page)
+    if not (head and header and footer):
+        print("::warning::サイトのヘッダー・フッターが見つかりませんでした。簡易のヘッダーを使います。")
         return None
-    return left, right
+    keep = []
+    for tag in re.findall(r"<(?:script|link|meta)\b[^>]*>(?:</script>)?", head.group(1)):
+        if any(k in tag for k in HEAD_KEEP) and 'type="module"' not in tag:
+            keep.append(relink(tag))
+    opts = re.search(r'<script id="quarto-search-options".*?</script>', head.group(1), re.S)
+    if opts:
+        keep.append(opts.group(0))
+    return {
+        "head": "\n".join(keep) + "\n",
+        "header": relink(header.group(0)) + "\n",
+        "footer": relink(footer.group(0)) + "\n",
+        "body_class": (body.group(1) if body else "nav-fixed") + " in-site",
+    }
 
 
 def nav_items(items):
@@ -90,48 +83,54 @@ def nav_items(items):
     return "".join(out)
 
 
-def header(left, right):
-    end = f'<ul class="end">{nav_items(right)}</ul>' if right else ""
-    return f"""<header class="archive-header" id="archive-header">
+def fallback():
+    return {
+        "head": f'<link rel="icon" type="image/png" href="{SITE}images/favicon.png">\n'
+        '<link rel="stylesheet" href="assets/archive-chrome.css?v=3">\n',
+        "header": f"""<header class="archive-header" id="archive-header">
     <div class="bar">
       <a class="archive-brand" href="{SITE}index.html">災害復興GISデータアーカイブ</a>
       <button class="archive-toggle" type="button" aria-controls="archive-nav" aria-expanded="false" onclick="var h=document.getElementById('archive-header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)">メニュー</button>
       <nav class="archive-nav" id="archive-nav" aria-label="ウェブサイト">
-        <ul>{nav_items(left)}</ul>
-        {end}
+        <ul>{nav_items(NAV_LEFT)}</ul>
+        <ul class="end">{nav_items(NAV_RIGHT)}</ul>
       </nav>
     </div>
   </header>
-"""
-
-
-FOOTER = f"""  <footer class="archive-footer">
+""",
+        "footer": f"""<footer class="archive-footer">
     <div class="bar">
       <p>© 災害復興GISデータアーカイブ</p>
       <p><a href="{SITE}terms.html">利用条件</a></p>
     </div>
   </footer>
-"""
-
-HEAD = f"""  <link rel="icon" type="image/png" href="{SITE}images/favicon.png">
-  <link rel="stylesheet" href="assets/archive-chrome.css?v=1">
-"""
+""",
+        "body_class": "in-archive",
+    }
 
 
 def main(path, site_url=None):
-    nav = fetch_nav(site_url) if site_url else None
-    left, right = nav if nav else (NAV_LEFT, NAV_RIGHT)
-    print("ナビ:", " / ".join(l for _, l in left), "|", " / ".join(l for _, l in right))
+    page = fetch(site_url) if site_url else None
+    parts = (from_site(page) if page else None) or fallback()
+    print("ヘッダー:", "サイトから写す" if "in-site" in parts["body_class"] else "簡易版")
+
     html = open(path, encoding="utf-8").read()
     # サイト内リンク（試験版の絶対URL）を相対パスに
     html = re.sub(r"https://masumura-lab\.jp/dr_gis(?:_test)?/", SITE, html)
     # 自前フッターの「アーカイブのトップ」リンクはヘッダーと重なるので外す
     html = html.replace(f'<a href="{SITE}">災害復興GISデータアーカイブ</a>', "")
-    html = html.replace("</head>", HEAD + "</head>", 1)
-    html = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} class="in-archive">', html, count=1)
-    html = html.replace('<main id="main">', header(left, right) + '  <main id="main">', 1)
-    html = html.replace("</body>", FOOTER + "</body>", 1)
-    for needle in ("archive-header", "archive-footer", "favicon"):
+    # サイトの CSS の後にダッシュボードの CSS が効くよう、サイトの分は先頭に入れる
+    html = re.sub(r"(<meta name=\"viewport\"[^>]*>\n)", lambda m: m.group(1) + parts["head"], html, count=1)
+    if "in-site" in parts["body_class"]:
+        # サイトの CSS のうえで、ダッシュボード側の調整（assets/archive-chrome.css）を最後に効かせる
+        html = re.sub(r'(<link rel="stylesheet" href="assets/site\.css[^>]*>\n)',
+                      lambda m: m.group(1) + '  <link rel="stylesheet" href="assets/archive-chrome.css?v=3">\n', html, count=1)
+    html = re.sub(r"<body([^>]*)>", lambda m: f'<body{m.group(1)} class="{parts["body_class"]}">', html, count=1)
+    if "in-site" in parts["body_class"]:
+        parts["header"] = '<div id="quarto-search-results"></div>\n' + parts["header"]
+    html = html.replace('<main id="main">', parts["header"] + '  <main id="main">', 1)
+    html = html.replace("</body>", parts["footer"] + "</body>", 1)
+    for needle in ("</header>", "</footer>", "favicon"):
         if needle not in html:
             sys.exit(f"{needle} を挿入できませんでした")
     open(path, "w", encoding="utf-8").write(html)

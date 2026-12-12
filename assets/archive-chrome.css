@@ -1,5 +1,5 @@
-/* さくら（災害復興GISデータアーカイブ）で配信するときだけ読み込む。
-   サイト（Quarto）のヘッダー・フッターの見た目に合わせる。GitHub Pages 版では使わない。 */
+/* さくら（災害復興GISデータアーカイブ）で配信するときだけ読み込む（GitHub Pages 版では使わない）。
+   前半：サイトを読めなかったときの簡易ヘッダー・フッター。後半：サイトの CSS を読み込んだときの調整。 */
 .archive-header { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); background: #fff; }
 .archive-header .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding: 1.25rem 1.75rem 0; min-height: 88px; }
 .archive-brand { color: #000; font-size: 18px; font-weight: 500; letter-spacing: .02em; text-decoration: none; padding-bottom: 1.25rem; }
@@ -28,3 +28,19 @@
   .archive-nav a { padding: .4rem .25rem; border-bottom: 0; border-left: 3px solid transparent; padding-left: .75rem; }
   .archive-nav a[aria-current="page"] { border-left-color: var(--accent); }
 }
+
+/* ===== サイトの CSS（Bootstrap/Quarto）を読み込んだとき（body.in-site）の調整 =====
+   フォント（字間 .04em・palt・行間）とヘッダー・フッターはサイトのものをそのまま使い、
+   ダッシュボードの部品の余白だけ元に戻す。ページ幅はダッシュボードの広い幅のまま。 */
+body.in-site #main .hero { border-top: 0; padding: 0; margin: 0; }
+body.in-site #main section { margin-bottom: 0; }
+body.in-site #main h1 { margin: 0; }
+body.in-site #main h2 { margin: 0 0 1rem; padding: 0; border: 0; line-height: 1.4; font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 600; }
+body.in-site #main h3 { margin: 0; padding: 0; border: 0; font-size: 1rem; }
+body.in-site #main table { margin: 0; font-size: .86rem; }
+body.in-site #main th, body.in-site #main td { padding: .68rem .72rem; line-height: 1.6; }
+body.in-site #main thead th { font-size: .81rem; }
+body.in-site #main dl, body.in-site #main dd { margin-bottom: 0; }
+body.in-site #main a.download-link { color: #fff; text-decoration: none; }
+body.in-site .site-footer { margin-top: 0; }
+body.in-site #main .table-frame { margin-bottom: .65rem; }

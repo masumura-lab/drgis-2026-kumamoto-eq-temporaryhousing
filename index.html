@@ -9,23 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/site.css?v=6">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script defer src="assets/site.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="https://masumura-lab.jp/dr_gis_test/">災害復興GISデータアーカイブ</a>
-      <nav aria-label="ページ内">
-        <a href="#downloads">データのダウンロード</a>
-        <a href="#map-section">地図・一覧</a>
-        <a href="#summary">市町村別集計</a>
-        <a href="#sources">出典・注記</a>
-      </nav>
-    </div>
-  </header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-inner">
@@ -43,12 +32,22 @@
           <div><dt>整備戸数</dt><dd id="unit-total">—</dd></div>
           <div><dt>完了戸数</dt><dd id="completed-total">—</dd></div>
         </dl>
+        <div class="home-site">
+          <p class="home-site-title">自宅敷地内への建設型応急住宅（2026年11月27日時点、県公表）<span>上の数と地図・一覧には含みません</span></p>
+          <dl class="key-figures small-figures" aria-label="自宅敷地内への建設型応急住宅">
+            <div><dt>整備戸数（6自治体）</dt><dd>190<small>戸</small></dd></div>
+            <div><dt>完成</dt><dd>16<small>戸</small></dd></div>
+            <div><dt>年内完成予定</dt><dd>54<small>戸</small></dd></div>
+            <div><dt>2027年完成予定</dt><dd>120<small>戸</small></dd></div>
+          </dl>
+          <p class="home-site-source">出典：<a href="https://www.pref.kumamoto.jp/uploaded/life/285654_922183_misc.pdf#page=4">熊本県 第8回復旧・復興本部会議資料</a>。設置場所と市町村別の戸数は非公表です。</p>
+        </div>
       </div>
     </section>
     <div class="wrap content">
       <section id="downloads" aria-labelledby="downloads-title">
         <h2 id="downloads-title">データのダウンロード</h2>
-        <a class="download-link" href="https://masumura-lab.jp/dr_gis_test/datasets/drgis-2026-kumamoto-eq-temporaryhousing.html">CSV・GeoJSON・GeoPackageを入手する（災害復興GISデータアーカイブ）</a>
+        <a class="download-link" href="https://masumura-lab.jp/dr_gis_test/datasets/drgis-2026-kumamoto-eq-temporaryhousing.html">CSV・GeoJSON・GeoPackageを入手する</a>
       </section>
 
       <section id="map-section" aria-labelledby="map-title">

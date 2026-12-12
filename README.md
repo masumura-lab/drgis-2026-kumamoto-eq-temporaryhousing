@@ -13,7 +13,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| [data/housing-sites.geojson](data/housing-sites.geojson) | 敷地の位置。45敷地のポイント（JGD2011）。属性は位置に関する列に絞り、戸数・構造・進捗は `estate_ids` で団地一覧と結合して得る。複数市町分のある敷地は1つのポイントにまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
+| [data/housing-sites.geojson](data/housing-sites.geojson) | 敷地の位置。45敷地のポイント（JGD2011）。属性は位置に関する列と施工状況（status）に絞り、戸数・構造・期別の進捗は `estate_ids` で団地一覧と結合して得る。複数市町分のある敷地は1つのポイントにまとめ、`estate_ids` に団地IDをセミコロン区切りで収録 |
 | [data/housing-sites.csv](data/housing-sites.csv) | 団地一覧47行。所在地、構造、階数、戸数、着手日、入居時期、座標、出典 |
 | [data/construction-phases.csv](data/construction-phases.csv) | 期別整備一覧59行。単一の整備区分は「一括」 |
 | [data/municipality-summary.csv](data/municipality-summary.csv) | 県公表分の市町村別・小計、熊本市分、掲載合計 |
@@ -103,7 +103,7 @@
 | 対象地域 | 八代市、宇土市、宇城市、美里町、甲佐町、氷川町、熊本市 |
 | 対象時期 | 2026- |
 | 座標系（正本・GeoPackage） | EPSG:6668（GeoJSON は EPSG:4326） |
-| 版 | 1.1.1 |
+| 版 | 1.2.0 |
 | 作成者 | 益邑明伸（工学院大学） |
 | ライセンス | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) |
 | DOI | [10.5281/zenodo.25074421](https://doi.org/10.5281/zenodo.25074421) |
@@ -256,6 +256,7 @@
 | `event` | 文字列 | 災害コード（アーカイブ共通。2026-kumamoto-eq） |
 | `disaster_name` | 文字列 | 災害名 |
 | `prefecture` | 文字列 | 都道府県 |
+| `status` | 文字列 | 施工状況（敷地内の団地の status をまとめたもの。全団地が同じならその値、異なる場合は 一部完成） |
 | `completion_date` | 日付 | 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄） |
 | `provision_end` | 文字列 | 供与終了時期（未公表のため現在は空欄） |
 | `coord_precision` | 文字列 | 座標の精度（地番一致 / 街区代表点 / 町字代表点） |

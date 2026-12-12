@@ -15,8 +15,8 @@ description:
 event: 2026-kumamoto-eq
 regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
 period: "2026-"
-version: 1.1.1
-release_date: "2026-12-11"
+version: 1.2.0
+release_date: "2026-12-12"
 concept_doi: 10.5281/zenodo.25074421
 
 creators:
@@ -81,6 +81,7 @@ attributes:
   - {name: event, type: string, description: 災害コード（アーカイブ共通。2026-kumamoto-eq）}
   - {name: disaster_name, type: string, description: 災害名}
   - {name: prefecture, type: string, description: 都道府県}
+  - {name: status, type: string, description: 施工状況（敷地内の団地の status をまとめたもの。全団地が同じならその値、異なる場合は 一部完成）}
   - {name: completion_date, type: date, description: 完成日（敷地内の全団地が全期完成した場合の最後の完成日。未完成・熊本市分は空欄）}
   - {name: provision_end, type: string, description: 供与終了時期（未公表のため現在は空欄）}
   - {name: coord_precision, type: string, description: 座標の精度（地番一致 / 街区代表点 / 町字代表点）}

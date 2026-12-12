@@ -10,7 +10,7 @@ name: dashboard
 on:
   push:
     branches: [main]
-    paths: [index.html, "assets/**", "charts/**", "data/**", .github/workflows/dashboard.yml]
+    paths: [index.html, "assets/**", "charts/**", "data/**", scripts/archive_chrome.py, .github/workflows/dashboard.yml]
   workflow_dispatch:
 
 concurrency:
@@ -44,6 +44,8 @@ jobs:
           mkdir -p out
           cp -r index.html assets charts out/
           mkdir -p out/data && cp data/*.geojson data/*.csv out/data/
+          # アーカイブサイトの1ページとして、サイトのヘッダー・フッター・ファビコンを付ける
+          python3 scripts/archive_chrome.py out/index.html
           ls -R out | head -50
       - name: SSH の準備
         if: steps.check.outputs.skip != 'true'

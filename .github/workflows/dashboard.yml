@@ -3,7 +3,7 @@
 #
 # 必要な設定（Organization または このリポジトリの Settings → Secrets and variables → Actions）
 #   Secrets   : SAKURA_SSH_KEY（秘密鍵）、SAKURA_KNOWN_HOSTS（ssh-keyscan の結果）
-#   Variables : SAKURA_HOST、SAKURA_USER、DASHBOARD_DEPLOY_DIR（例 www/dr_gis_test/dashboards/kumamoto）
+#   Variables : SAKURA_HOST、SAKURA_USER、DASHBOARD_DEPLOY_DIR（例 www/lab/dr_gis_test/dashboards/2026kumamoto）
 # どれかが未設定なら転送せずに終わる。
 name: dashboard
 

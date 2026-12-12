@@ -1,5 +1,5 @@
 # ダッシュボード（index.html・assets・charts・data）を、災害復興GISデータアーカイブのサーバ（さくら）へ転送する。
-# main への push（更新 PR のマージ）と手動実行で動く。GitHub Pages はそのまま残る。
+# main への push（更新 PR のマージ）、毎日1回、手動実行で動く。GitHub Pages はそのまま残る。
 #
 # 必要な設定（Organization または このリポジトリの Settings → Secrets and variables → Actions）
 #   Secrets   : SAKURA_SSH_KEY（秘密鍵）、SAKURA_KNOWN_HOSTS（ssh-keyscan の結果）
@@ -12,6 +12,9 @@ on:
     branches: [main]
     paths: [index.html, "assets/**", "charts/**", "data/**", scripts/archive_chrome.py, .github/workflows/dashboard.yml]
   workflow_dispatch:
+  # サイトのヘッダー（ナビ）の変更を取り込むため、毎日1回も転送する（3:00 JST、変更がなければ何も変わらない）
+  schedule:
+    - cron: "0 18 * * *"
 
 concurrency:
   group: dashboard-deploy
@@ -45,7 +48,13 @@ jobs:
           cp -r index.html assets charts out/
           mkdir -p out/data && cp data/*.geojson data/*.csv out/data/
           # アーカイブサイトの1ページとして、サイトのヘッダー・フッター・ファビコンを付ける
-          python3 scripts/archive_chrome.py out/index.html
+          # ナビはサイトの dashboards.html から読み取る（DASHBOARD_SITE_URL がなければ転送先から推定）
+          SITE_URL="${{ vars.DASHBOARD_SITE_URL }}"
+          if [ -z "$SITE_URL" ]; then
+            SITE_URL="https://masumura-lab.jp/$(echo "$DEST" | sed -E 's#^(~/)?www/lab/##; s#/dashboards/.*##')/"
+          fi
+          echo "サイト: $SITE_URL"
+          python3 scripts/archive_chrome.py out/index.html "$SITE_URL"
           ls -R out | head -50
       - name: SSH の準備
         if: steps.check.outputs.skip != 'true'

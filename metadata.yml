@@ -8,15 +8,15 @@ title:
 description:
   ja: |
     令和8年熊本地震で整備された建設型応急住宅（いわゆる仮設住宅）の団地について、熊本県と熊本市の公表資料をもとに、所在地・構造・戸数・着手日・入居時期・進捗を整理したデータです。
-    県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了25団地・700戸）を収録しています（2026年12月4日時点）。
+    県公表分44団地・1,322戸に熊本市の3団地・50戸を加え、47団地・1,372戸（うち完了26団地・733戸）を収録しています（2026年12月16日時点）。
     団地の位置（45敷地のポイント）、団地一覧、期別の整備一覧、市町村別集計の4つで構成します。整備は進行中のため、県の公表にあわせて更新します。
   en: |
-    Locations and progress of construction-type emergency temporary housing estates built after the 2026 Kumamoto Earthquake, compiled from releases by Kumamoto Prefecture and Kumamoto City (47 estates, 1,372 units as of 4 December 2026). Updated as construction progresses.
+    Locations and progress of construction-type emergency temporary housing estates built after the 2026 Kumamoto Earthquake, compiled from releases by Kumamoto Prefecture and Kumamoto City (47 estates, 1,372 units as of 16 December 2026). Updated as construction progresses.
 event: 2026-kumamoto-eq
 regions: [八代市, 宇土市, 宇城市, 美里町, 甲佐町, 氷川町, 熊本市]
 period: "2026-"
-version: 1.2.0
-release_date: "2026-12-12"
+version: 1.3.0
+release_date: "2026-12-17"
 concept_doi: 10.5281/zenodo.25074421
 
 creators:
@@ -29,10 +29,10 @@ license: CC-BY-4.0
 citation_text: 「災害復興GISデータアーカイブ」
 
 sources:
-  - text: 熊本県土木部建築住宅局住宅課「令和8年熊本地震に係る建設型応急住宅の進捗状況」（報道資料、2026年12月4日付ほか各回）
+  - text: 熊本県土木部建築住宅局住宅課「令和8年熊本地震に係る建設型応急住宅の進捗状況」（報道資料、2026年12月16日付ほか各回）
     url: https://www.pref.kumamoto.jp/soshiki/117/275490.html
-  - text: 熊本県 2026年12月4日付報道資料（市町村別集計・団地別の期別進捗）
-    url: https://www.pref.kumamoto.jp/uploaded/attachment/323491.pdf
+  - text: 熊本県 2026年12月16日付報道資料（市町村別集計・団地別の期別進捗）
+    url: https://www.pref.kumamoto.jp/uploaded/attachment/324018.pdf
   - text: 熊本市「応急仮設住宅（建設型）の入居者募集」および建設位置図
     url: https://www.city.kumamoto.jp/kiji00372491/index.html
   - text: 熊本市 工事完了検査と入居開始の報道資料
@@ -176,5 +176,6 @@ extra_assets: []
 related_maps:
   - title: 令和8年熊本地震の建設型応急住宅団地（ダッシュボード）
     url: https://masumura-lab.jp/dr_gis/dashboards/2026kumamoto/
-related_publications: []
+related_publications:
+  - text: "NHKニュース「熊本 地震で全壊した住宅の敷地にトレーラーハウスの仮設住宅」（2026年12月15日、関連する報道） https://news.web.nhk/newsweb/na/nd-20261215de92091"
 keywords: [令和8年熊本地震, 応急仮設住宅, 建設型応急住宅, 災害復興, 熊本県, GIS]

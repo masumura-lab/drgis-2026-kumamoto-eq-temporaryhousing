@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="796" viewBox="0 0 780 796" role="img" aria-labelledby="title description">
   <title id="title">令和8年熊本地震の建設型応急住宅 市町村別・構造別の整備戸数と団地数</title>
-  <desc id="description">2026年12月4日基準。八代市 504戸・16団地、宇土市 90戸・3団地、宇城市 279戸・6団地、美里町 120戸・4団地、甲佐町 31戸・1団地、氷川町 298戸・14団地、熊本市 50戸・3団地。戸数は期別の構造で集計。構造が混在する団地は団地数の混在区分へ1件計上。</desc>
+  <desc id="description">2026年12月28日基準。八代市 504戸・16団地、宇土市 101戸・4団地、宇城市 279戸・6団地、美里町 120戸・4団地、甲佐町 31戸・1団地、氷川町 298戸・14団地、熊本市 50戸・3団地。戸数は期別の構造で集計。構造が混在する団地は団地数の混在区分へ1件計上。</desc>
   <rect width="780" height="796" fill="#FFFFFF"/>
   <g font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" fill="#19262A">
     <text x="24" y="35" font-size="23" font-weight="700">市町村別・構造別の建設型応急住宅</text>
-    <text x="24" y="59" font-size="14" fill="#46575C">令和8年熊本地震　2026年12月4日基準（熊本市分を含む）</text>
+    <text x="24" y="59" font-size="14" fill="#46575C">令和8年熊本地震　2026年12月28日基準（熊本市分を含む）</text>
     <text x="24" y="101" font-size="19" font-weight="700">整備戸数</text>
-    <text x="755" y="101" text-anchor="end" font-size="16" font-weight="700">計 1,372戸</text>
+    <text x="755" y="101" text-anchor="end" font-size="16" font-weight="700">計 1,383戸</text>
     <line x1="115.00" y1="115" x2="115.00" y2="343" stroke="#D8E1E2"/>
     <text x="115.00" y="362" text-anchor="middle" font-size="12" fill="#46575C">0</text>
     <line x1="220.64" y1="115" x2="220.64" y2="343" stroke="#D8E1E2"/>
@@ -27,9 +27,9 @@
     <text x="621.00" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">50</text>
     <text x="656.41" y="139" font-size="14" font-weight="700">504</text>
     <text x="101" y="172" text-anchor="end" font-size="14">宇土市</text>
-    <rect x="115.00" y="156" width="95.07" height="23" fill="#226A78"><title>宇土市 木造 90戸</title></rect>
-    <text x="162.54" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">90</text>
-    <text x="219.07" y="172" font-size="14" font-weight="700">90</text>
+    <rect x="115.00" y="156" width="106.69" height="23" fill="#226A78"><title>宇土市 木造 101戸</title></rect>
+    <text x="168.35" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">101</text>
+    <text x="230.69" y="172" font-size="14" font-weight="700">101</text>
     <text x="101" y="205" text-anchor="end" font-size="14">宇城市</text>
     <rect x="115.00" y="189" width="250.36" height="23" fill="#226A78"><title>宇城市 木造 237戸</title></rect>
     <text x="240.18" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">237</text>
@@ -58,7 +58,7 @@
     <text x="141.41" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">50</text>
     <text x="176.82" y="337" font-size="14" font-weight="700">50</text>
     <text x="24" y="425" font-size="19" font-weight="700">整備団地数</text>
-    <text x="755" y="425" text-anchor="end" font-size="16" font-weight="700">計 47団地</text>
+    <text x="755" y="425" text-anchor="end" font-size="16" font-weight="700">計 48団地</text>
     <line x1="115.00" y1="439" x2="115.00" y2="667" stroke="#D8E1E2"/>
     <text x="115.00" y="686" text-anchor="middle" font-size="12" fill="#46575C">0</text>
     <line x1="244.11" y1="439" x2="244.11" y2="667" stroke="#D8E1E2"/>
@@ -77,9 +77,9 @@
     <text x="615.31" y="463" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
     <text x="640.44" y="463" font-size="14" font-weight="700">16</text>
     <text x="101" y="496" text-anchor="end" font-size="14">宇土市</text>
-    <rect x="115.00" y="480" width="96.83" height="23" fill="#226A78"><title>宇土市 木造 3団地</title></rect>
-    <text x="163.42" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
-    <text x="220.83" y="496" font-size="14" font-weight="700">3</text>
+    <rect x="115.00" y="480" width="129.11" height="23" fill="#226A78"><title>宇土市 木造 4団地</title></rect>
+    <text x="179.55" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="253.11" y="496" font-size="14" font-weight="700">4</text>
     <text x="101" y="529" text-anchor="end" font-size="14">宇城市</text>
     <rect x="115.00" y="513" width="161.39" height="23" fill="#226A78"><title>宇城市 木造 5団地</title></rect>
     <text x="195.69" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
@@ -118,6 +118,6 @@
     <text x="435" y="732" font-size="13">プレハブ</text>
     <rect x="545" y="720" width="14" height="14" rx="2" fill="#82577D"/>
     <text x="566" y="732" font-size="13">混在（木造・軽量鉄骨造）</text>
-    <text x="24" y="768" font-size="12" fill="#46575C">出典　熊本県の12月4日付報道資料、熊本市の公表資料をもとに集計</text>
+    <text x="24" y="768" font-size="12" fill="#46575C">出典　熊本県の12月28日付報道資料、熊本市の公表資料をもとに集計</text>
   </g>
 </svg>
